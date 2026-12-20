@@ -1,11 +1,7 @@
 Object.assign(icons,{
  game:'<path d="M8 5q4 2 8 0c4-1 6 3 6.8 12 0 4-3 4-5 2l-3-3H9l-3 3q-5 4-5-2C2 9 4 4 8 5Z"/><path d="M6 11h4m-2-2v4m8-1h.1m2.5-2.5h.1"/>',
  desk:'<path d="M2 14h20M4 14v7m16-7v7M7 14v-4H3l-1-6q7-2 9 4L8 10m6 4-1-6h8l-1 6m-3-7V3m0 3 3-3"/>',
- sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
- muted:'<path d="M3 9h4l5-5v16l-5-5H3zM17 10l5 5m0-5-5 5"/>',
- cab:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M4 15h16M12 2v5L9 10l1 2m2-5 3 3-1 2m-4 6h4"/>',
- motion:'<path d="M3 7h11M2 12h8m-5 5h7"/><circle cx="17" cy="12" r="4"/>',
- pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>'
+ cab:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M4 15h16M12 2v5L9 10l1 2m2-5 3 3-1 2m-4 6h4"/>'
 });
 function cloud(n,x,y,w,v=1){
  return `<svg style="--x:${x}%;--y:${y}%;--w:${w}%;--delay:-${n*2.6}s" class="fluff fl${n}" viewBox="0 0 300 118" aria-hidden="true"><g fill="#fffce8" stroke="#fdf8ee" stroke-width="5" stroke-linejoin="round"><path d="M12 103Q5 84 37 84 31 42 85 52 102-7 161 7 209 16 208 57 254 39 263 84 295 81 293 103Z"/></g><path fill="#f9dfda" opacity=".56" d="M14 100Q22 87 62 92 66 78 105 78 129 41 163 77 195 71 198 91 222 81 244 95L284 100Z"/></svg>`
@@ -34,15 +30,14 @@ function environment(){
 function navArcade(){
  return `<div class="wrap head">
  ${btn('home','<img alt="" width="50" height="48" src="assets/logo.svg">Getting Closer','brand')}
- <nav aria-label="Điều hướng">${[['home','Trạm gắp','cab'],['scene','Đổi vai','game'],['desk','Góc bàn','desk'],['deck','Bộ thẻ','deck'],['journal','Hành trình','journal']].map(([a,n,i])=>btn(a,ic(i,20)+n,page===a?'active':'',page===a?'aria-current="page"':'')).join('')}</nav>
- <div class="right">${btn('sound',ic(db.sound?'sound':'muted',21),'rbtn soundButton','aria-label="Âm thanh" aria-pressed="'+!!db.sound+'" title="Âm thanh"')}${btn('rem',ic('bell',21),'rbtn bellbtn '+(db.rem.enabled?'on':''),'aria-label="Nhắc nhở" title="Nhắc nhở"')}${btn('motion',ic(db.still?'motion':'pause',17),'rbtn motionButton','aria-label="Tạm dừng chuyển động" aria-pressed="'+!!db.still+'" title="Tạm dừng chuyển động"')}</div></div>`
+ <nav aria-label="Điều hướng">${[['home','<span>Claw<i> Machine</i></span>','cab'],['role','Roleplay','game'],['desk','Góc bàn','desk'],['deck','Bộ thẻ','deck'],['journal','Hành trình','journal']].map(([a,n,i])=>btn(a,ic(i,20)+n,page===a?'active':'',page===a?'aria-current="page"':'')).join('')}</nav></div>`
 }
 function stageHome(){
  const t=current(),done=t.pick!==null&&t.logs[t.pick],c=cardById(t.pick);
  return `<section class="arc-home">${environment()}<div class="arc-flex">
  <div class="left-game">
  <div class="stamp">${sunshine}${fullDate(today)}</div>
- <h1 class="arc-title" aria-label="Trạm gắp cảm xúc"><span data-copy="Trạm gắp">Trạm gắp</span><span data-copy="cảm xúc">cảm xúc</span>
+ <h1 class="arc-title" aria-label="Emotion Claw Machine"><span data-copy="Emotion">Emotion</span><span data-copy="Claw Machine">Claw Machine</span>
  <svg class="popLines" viewBox="0 0 85 89" stroke="${INK}" stroke-linecap="round" stroke-width="9" fill="none"><path d="M8 44 20 9M32 56 67 25M44 79 77 74"/></svg>
  <svg class="flare" aria-hidden="true" viewBox="0 0 72 92" stroke="${INK}">${sparkShape(41,31,1.26,'#ffec74')}${sparkShape(17,68,.64)}</svg>
  </h1>
@@ -58,42 +53,9 @@ function stats(){return {cards:collected(db).size,days:historyOf(db).length,stor
 function gifts(){return window.GiftDesk?.unlocked(stats())||[]}
 function hub(){
  let x=stats();
- return `<div class="sidequests">${btn('scene',ic('game',30)+'<span><b>Đổi vai</b>'+x.stories+'/6 câu chuyện</span>','questBtn')}${btn('desk',ic('desk',30)+'<span><b>Góc bàn</b>'+gifts().length+'/8 món đồ</span>','questBtn')}</div>`
+ return `<div class="sidequests">${btn('role',ic('game',30)+'<span><b>Roleplay</b>'+x.stories+'/6 câu chuyện</span>','questBtn')}${btn('desk',ic('desk',30)+'<span><b>Góc bàn</b>'+gifts().length+'/8 món đồ</span>','questBtn')}</div>`
 }
-function storyGame(){
- if(pop.open)close();cancelCatch();chime([523,660,880]);
- SceneGame.open({completed:[...(db.stories||[])],onExit:()=>{if(page==='journal')render()},onComplete:({id,title})=>{
-  const old=gifts();
-  db.stories=[...new Set([...(db.stories||[]),id])];persist();chime([523,660,784,1047]);
-  const prize=gifts().filter(n=>!old.includes(n));
-  if(prize.length){
-   const reward=document.createElement('button');
-   reward.className='giftJump';reward.textContent='Nhận quà · '+prize.join(', ');
-   reward.onclick=()=>{q('.sg-game [data-sg=close]').click();deskGame()};
-   q('.sg-reflection')?.prepend(reward)
-  }
-  if(page==='journal')render();
- }})
-}
-function deskGame(){
- if(pop.open)close();cancelCatch();chime([659,880]);
- GiftDesk.open({...stats(),onExit:()=>{},onPractice:()=>{go('deck')},onStory:()=>storyGame()})
-}
-const less=()=>db.still||matchMedia('(prefers-reduced-motion: reduce)').matches;
-let synth;
-function chime(freq,duration=.085,type='sine'){
- if(!db.sound||!window.AudioContext)return;
- try{
- synth??=new AudioContext();if(synth.state==='suspended')synth.resume();
- const now=synth.currentTime;
- freq.forEach((f,i)=>{
- const t=now+i*duration*.87,osc=synth.createOscillator(),g=synth.createGain();
- osc.type=type;osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(f*1.05,t+.06);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.043,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+duration*2.4);
- osc.connect(g);g.connect(synth.destination);osc.start(t);osc.stop(t+duration*2.45)
- });
- }catch{}
-}
+const less=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let speechTimeout;
 function speech(txt,delay=2300){
  const box=q('#say');if(!box)return;
@@ -102,7 +64,6 @@ function speech(txt,delay=2300){
 }
 function setupArc(){
  document.body.classList.toggle('arcade',page==='home');
- document.body.classList.toggle('still',!!db.still);
  if(page!=='home')return;
  setWeather(current().mood);
  const t=current();
@@ -137,7 +98,6 @@ function selectMood(i){
  document.querySelectorAll('.liveToy').forEach((o,j)=>o.classList.toggle('lit',j===i));
  travelAim(before,x);
  if(i!==null){
-  chime([[523,784],[440,659],[392,523],[349,440],[293,392]][i]);
   speech(['Vui lây rồi nè!','Thở ra thật chậm…','Tạm ổn cũng ổn mà!','Tớ ngồi đây với bạn.','Mình nghỉ một nhịp nhé.'][i]);
   if(!less())q('#toy'+i).animate([{translate:'0 0'},{translate:'0 -18px',offset:.47},{translate:'0 0'}],{duration:500,easing:'ease-out'});
  }else speech('Để tớ chọn ngẫu nhiên nhé!');
@@ -190,18 +150,17 @@ function catchIt(again=false){
  cancelAnimationFrame(aimFrame);
  const i=t.mood??Math.floor(Math.random()*5);
  const x=targetX[i],y=targetY[i],rig=q('#rig'),toy=q('#toy'+i),arm=q('#clawRack'),start=+arm.dataset.x+(parseFloat(getComputedStyle(arm).translate)||0);
- const task=running={rig,finish};let beat=0;
+ const task=running={rig,finish};let landed=false;
  function finish(){
   if(running!==task)return;
   cancelAnimationFrame(task.frame);running=null;
-  draw(true);chime([659,784,988,1318],.104);
+  draw(true);
   if(!less()){confetti(pop,.5,.27,30);pop.classList.add('prize-open')}
  }
  if(less()){finish();return}
  const box=rig.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)rig.scrollIntoView({block:'center',behavior:'smooth'});
  rig.classList.add('playing-now');q('#say').classList.remove('speaking');q('.playBtn span').textContent='Mở thẻ luôn';
  q('#pals').append(toy);q('#frontToys').after(toy);
- chime([330,492],.078,'triangle');
  const begin=performance.now();
  function frame(now){
   if(!rig.isConnected||page!=='home'){running=null;return}
@@ -215,10 +174,7 @@ function catchIt(again=false){
     const squash=portion(t,710,900)-portion(t,940,1120);
     toy.setAttribute('transform','translate('+cx+' '+ty+') rotate('+(6*Math.sin(t/120)+fall*60)+') scale('+(1-.1*squash)+' '+(1+.07*squash)+')')
   }
-  if(t>710&&beat===0){beat++;chime([493,392],.07,'triangle')}
-  if(t>935&&beat===1){beat++;chime([440,554,659,880],.095)}
-  if(t>1740&&beat===2){beat++;chime([880,659,523],.085,'triangle')}
-  if(t>2070&&beat===3){beat++;rig.classList.add('hit');chime([392,784]);confetti(rig,.48,.84,39)}
+  if(t>2070&&!landed){landed=true;rig.classList.add('hit');confetti(rig,.48,.84,39)}
   if(t>2410){finish();return}
   task.frame=requestAnimationFrame(frame)
  }
@@ -243,7 +199,7 @@ function rest(){
    if(!less())dot.style.transform='scale('+(.75+s*.41)+')';
    remain.textContent=Math.max(0,30-Math.floor(seconds))+' giây';
    meter.style.width=Math.min(seconds/30*100,100)+'%';
-   if(seconds>=30){token.finished=true;q('[data-act=resumeRest]').textContent='Thử lại';chime([440,660]);return}
+   if(seconds>=30){token.finished=true;q('[data-act=resumeRest]').textContent='Thử lại';return}
   }
   requestAnimationFrame(update)
  }

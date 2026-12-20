@@ -111,125 +111,59 @@
     <path d="M24 149H151L165 171Q166 178 159 178H15Q8 178 10 171Z" fill="#d1ffdb"/>
     <path class="gd-keys" d="M30 157h119m-125 10h126" stroke-width="5" stroke-dasharray="5 10"/>`
   ];
-  const pos=[[14,0],[12,1],[38,0],[62,0],[85,0],[61,1],[85,1],[36,1]];
-  function room(){
-    return `<svg viewBox="0 0 920 465" preserveAspectRatio="none" aria-hidden="true" class="gd-room" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-      <defs>
-        <pattern id="gd-paper" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M15 11h8m-4-4v8" fill="none" stroke="var(--gd-pattern)" stroke-width="2"/></pattern>
-        <clipPath id="gd-window"><rect x="28" y="-7" width="438" height="339"/></clipPath>
-        <pattern id="gd-windows" width="18" height="23" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="7" height="11" rx="2" stroke="none" fill="var(--gd-windowlight)"/></pattern>
-      </defs>
-      <rect x="0" y="0" width="920" height="465" fill="var(--gd-wall)" stroke="none"/>
-      <rect x="0" y="0" width="920" height="465" fill="url(#gd-paper)" stroke="none"/>
-      <g clip-path="url(#gd-window)">
-        <rect x="28" y="-10" width="438" height="342" fill="var(--gd-sky)"/>
-        <circle cx="202" cy="63" r="32" fill="#ffdc59" stroke="none"/>
-        <circle cx="216" cy="52" r="29" fill="var(--gd-sky)" stroke="none" class="gd-stars"/>
-        <g class="gd-stars" stroke="none" fill="#fff5b8">${[78,135,261,310,352,425].map((x,i)=>`<circle r="3.5" cx="${x}" cy="${[38,13,73,25,50,99][i]}"/>`).join('')}</g>
-        <g class="gd-cloud" fill="var(--gd-cloud)" stroke="none"><path d="M-24 99Q-11 72 28 76C25 24 111 23 101 70Q130 56 140 95Z"/><path d="M251 98Q251 71 289 78C296 35 355 48 357 80Q382 76 384 98Z"/></g>
-        <path id="gd-city" d="M0 336V154H75V203H128V130H181V266H220V169H281V238H316V152H363V108H437V161H485V336Z" fill="var(--gd-city)" stroke="none"/>
-        <path d="M0 336V154H75V203H128V130H181V266H220V169H281V238H316V152H363V108H437V161H485V336Z" fill="url(#gd-windows)" stroke="none"/>
-        <rect x="226" y="-12" width="18" height="366" fill="#ffedcf"/>
-      </g>
-      <path d="M13-5H29V330H13ZM466-5H483V330H466Z" fill="#ffedcf"/>
-      <path fill="#ffc17b" d="M-3 204H923V227H-3Z"/>
-      <path fill="#e58c55" d="M-5 219H929V227H-5Z" stroke="none"/>
-      <g fill="#ffefc5" stroke-width="3"><path d="M61 227H115L61 273Z"/><path d="M859 227H805L859 273Z"/></g>
-      <path d="M-4 332H924V449H-4Z" fill="var(--gd-top)"/>
-      <path d="M-4 448H924V467H-4Z" fill="#d97f5a"/>
-      <path d="M20 359H150M526 346H691M37 435H253M748 433H835M714 412H782M274 346H475" stroke="#a46d4e" opacity=".46" stroke-linecap="round"/>
-      <path d="M177 432 211 368H613L695 432Z" fill="var(--gd-pad)" opacity=".85"/>
-      <g transform="translate(693 245) rotate(9)"><rect width="65" height="63" fill="#fff5a5"/><path d="M19-6H45V8H19Z" stroke="none" fill="#ff876f"/><g transform="translate(32 33)">${heart}</g></g>
-      <g transform="translate(487 262) rotate(-12)"><rect width="67" height="56" fill="#fca3cb"/><circle cx="33" cy="3" r="5" fill="#fff2bc"/><g transform="translate(33 28)">${star}</g></g>
-    </svg>`;
-  }
-  function toy(i,available){
-    const [x,y]=pos[i], name=friends[i][0];
-    return `<button type="button" class="gd-toy gd-i${i} ${available?'gd-awake':'gd-sleep'}" style="--x:${x}%;--y:${y?'92%':'44.1%'};--wait:-${i*.61}s" data-gd="${i}" aria-label="${name}${available?'':', xem cách mở khóa'}" aria-pressed="false">
-      <span class="gd-shadow"></span>
-      <span class="gd-drawing">${svg(art[i])}</span>
-      ${available?'<span class="gd-pop">'+svg(star,'-16 -16 32 32')+'</span>':'<span class="gd-lock">'+mark+'</span>'}
-    </button>`;
-  }
-  let active=null;
-  function open(input={}){
-    if(active)return;
-    const n=counts(input), names=unlocked(n), put=document.createElement('dialog');
-    const triggers={back:input.onExit,practice:input.onPractice,story:input.onStory};
-    const by=s=>put.querySelector(s), oldStyle=document.body.style.overflow;
-    let playing,clicks=friends.map(()=>0),last=-1;
-    active=put;
-    put.className='gd-desk';
-    put.setAttribute('aria-labelledby','gd-title');
-    put.innerHTML=`<div class="gd-head">
-      <h2 id="gd-title">Góc bàn tí hon</h2>
-      <span class="gd-total" aria-label="Đã mở ${names.length} trong 8 người bạn">${svg(star,'-16 -16 32 32')}${names.length}/8</span>
+  // Markup and behaviour of the desk page. The 3D room lives in desk3d.js; without WebGL the same buttons show flat drawings.
+  function page(input){
+    const n=counts(input),names=unlocked(n);
+    return `<section class="gd-desk" aria-labelledby="gd-title">
+      <div class="gd-world">
+        ${friends.map(([name],i)=>{const on=names.includes(name);return `<button type="button" class="gd-toy ${on?'gd-awake':'gd-sleep'}" data-gd="${i}" aria-label="${name}${on?'':', đang khóa, xem cách mở'}" aria-pressed="false"><span class="gd-drawing">${svg(art[i])}</span>${on?'':'<span class="gd-lock">'+mark+'</span>'}</button>`}).join('')}
+      </div>
+      <div class="gd-head"><h1 id="gd-title">Góc bàn</h1><span class="gd-total" aria-label="Đã mở ${names.length} trong 8 người bạn">${svg(star,'-16 -16 32 32')}${names.length}/8</span></div>
       <button type="button" class="gd-toggle" aria-label="Bật cảnh đêm" aria-pressed="false">${moon}</button>
-      <button type="button" class="gd-close" aria-label="Đóng góc bàn" autofocus>${svg('<path d="m6 6 12 12M18 6 6 18" stroke-width="2.3"/>','0 0 24 24')}</button>
-    </div>
-    <div class="gd-world">${room()}${[0,2,3,4,1,7,5,6].map(i=>toy(i,names.includes(friends[i][0]))).join('')}</div>
-    <div class="gd-foot">
-      <div class="gd-face"></div>
-      <div class="gd-message" role="status" aria-live="polite"></div>
-      <button type="button" class="gd-action"></button>
-    </div>`;
+      <div class="gd-foot"><div class="gd-face"></div><div class="gd-message" role="status" aria-live="polite"></div><button type="button" class="gd-action"></button></div>
+    </section>`;
+  }
+  let stage=null,visit=0;
+  function setup(root,input,{onPractice,onStory,still}){
+    const n=counts(input),names=unlocked(n),by=s=>root.querySelector(s),mine=++visit;
+    const toys=[...root.querySelectorAll('.gd-toy')],clicks=friends.map(()=>0),world=by('.gd-world');
     function say(i,initial=false){
-      const [name,k,goal,color,messages]=friends[i],ok=n[k]>=goal;
-      const pick=by('[data-gd="'+i+'"]');
-      if(!initial){
-        if(last!==-1){
-          const prev=by('[data-gd="'+last+'"]');
-          prev.classList.remove('gd-tap');prev.setAttribute('aria-pressed','false');
-        }
-        last=i;pick.setAttribute('aria-pressed','true');
-        void pick.offsetWidth;
-        pick.classList.add('gd-tap');
-        clearTimeout(playing);playing=setTimeout(()=>pick.classList.remove('gd-tap'),1400);
-      }
-      let title=name,line,action,label;
+      const [name,k,goal,color,messages]=friends[i],ok=n[k]>=goal,left=goal-n[k];
+      let title=name,line,label='';
       if(initial){
         title=names.length===8?'Đông đủ cả rồi!':'Chào bạn, mình là Mầm Mơ!';
-        line=names.length===8?'Chạm vào từng người bạn để nghe hôm nay cả bàn muốn kể gì nhé.':'Chạm vào mình để trò chuyện. Chạm vào ổ khóa để biết cách đón thêm bạn mới.';
-      }else if(ok){
-        line=messages[clicks[i]++%messages.length];
-      }else{
+        line=names.length===8?'Chạm vào từng người bạn để nghe hôm nay cả bàn muốn kể gì nhé.':'Chạm vào mình để trò chuyện. Bạn nào còn xám là đang ngủ, chạm vào để biết cách đánh thức.';
+      }else if(ok)line=messages[clicks[i]++%messages.length];
+      else{
         title=name+' · '+n[k]+'/'+goal+' '+units[k];
-        const left=goal-n[k];
         line=k==='days'?'Thực hành thêm '+left+' ngày bất kỳ để gặp mình. Mỗi ngày được tính một lần.':k==='cards'?'Thử thêm '+left+' thẻ khác nhau để đưa mình về bàn nhé.':'Chơi xong thêm '+left+' tình huống mới để mình về chung bàn với bạn.';
-        action=k==='stories'?'story':'practice';
-        label=k==='stories'?'Chơi tình huống':'Mở bộ thẻ';
+        label=k==='stories'?'Chơi Roleplay':'Mở bộ thẻ';
       }
-      const badge=by('.gd-face'),msg=by('.gd-message'),btn=by('.gd-action');
-      badge.style.backgroundColor=color;badge.innerHTML=svg(art[i]);
-      msg.innerHTML=`<h3>${title}</h3><p>${line}</p>`;
-      btn.hidden=!action;btn.textContent=label||'';btn.dataset.dest=action||'';
-      by('.gd-foot').classList.toggle('gd-guide',!!action);
-    }
-    function leave(which='back'){
-      if(!active)return;
-      clearTimeout(playing);active=null;
-      document.body.style.overflow=oldStyle;
-      put.close();put.remove();
-      const next=triggers[which]||triggers.back;
-      if(typeof next==='function')next();
-    }
-    put.addEventListener('cancel',e=>{e.preventDefault();leave()});
-    put.addEventListener('click',e=>{
-      const item=e.target.closest('[data-gd]');
-      if(item)return say(Number(item.dataset.gd));
-      if(e.target.closest('.gd-toggle')){
-        const dark=put.classList.toggle('gd-night');
-        const toggle=by('.gd-toggle');toggle.setAttribute('aria-pressed',dark);
-        toggle.innerHTML=dark?sun:moon;
-      }else if(e.target.closest('.gd-close'))leave();
-      else if(e.target.closest('.gd-action'))leave(by('.gd-action').dataset.dest);
-      else if(e.target===put){
-        const r=put.getBoundingClientRect();
-        if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)leave();
+      if(!initial){
+        toys.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));stage?.tap(i);
+        toys[i].classList.remove('gd-tap');void toys[i].offsetWidth;toys[i].classList.add('gd-tap');
       }
-    });
+      const badge=by('.gd-face'),action=by('.gd-action');
+      badge.style.backgroundColor=ok?color:'#dcdbe2';badge.classList.toggle('gd-asleep',!ok);badge.innerHTML=svg(art[i]);
+      by('.gd-message').innerHTML=`<h2>${title}</h2><p>${line}</p>`;
+      action.hidden=!label;action.textContent=label;action.onclick=k==='stories'?onStory:onPractice;
+    }
+    toys.forEach((b,i)=>b.onclick=()=>say(i));
+    by('.gd-toggle').onclick=e=>{
+      const b=e.currentTarget,dark=root.classList.toggle('gd-night');
+      b.setAttribute('aria-pressed',dark);b.setAttribute('aria-label',dark?'Bật cảnh ngày':'Bật cảnh đêm');b.innerHTML=dark?sun:moon;stage?.night(dark);
+    };
     say(0,true);
-    document.body.append(put);document.body.style.overflow='hidden';put.showModal();
+    import('./desk3d.js').then(({mountDesk})=>{
+      if(mine!==visit||!root.isConnected)return;
+      stage=mountDesk(world,{still,awake:friends.map(f=>names.includes(f[0])),
+        onFrame:areas=>areas.forEach(([x,y,w,h,z],i)=>{toys[i].style.cssText=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${z}`})});
+      root.classList.add('gd-3d');
+      if(root.classList.contains('gd-night'))stage.night(true);
+    }).catch(err=>{console.warn('Góc bàn 3D chưa chạy được, dùng bản phẳng.',err)});
   }
-  window.GiftDesk=Object.freeze({open,unlocked});
+  function leave(){visit++;stage?.leave();stage=null}
+  window.GiftDesk=Object.freeze({page,setup,leave,unlocked});
 })();
+function deskPage(){return GiftDesk.page(stats())}
+function setupDesk(){GiftDesk.leave();if(page==='desk')GiftDesk.setup(q('.gd-desk'),stats(),{still:less(),onPractice:()=>go('deck'),onStory:()=>go('role')})}

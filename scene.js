@@ -1,4 +1,4 @@
-/* Đổi vai — independently authored office stories. No messages leave this page. */
+/* Roleplay — independently authored office stories. No messages leave this page. */
 (() => {
   'use strict';
 
@@ -117,13 +117,9 @@
 
   const icons = {
     brand:'<g transform="rotate(-11 10 11)"><path fill="#fff6d5" d="M1 6Q1 3 4 3h11q3 0 3 3v6q0 3-3 3H9l-5 3v-3q-3 0-3-3z"/></g><g transform="rotate(10 16 16)"><path fill="#ffb2d4" d="M8 11q0-3 3-3h9q3 0 3 3v5q0 3-3 3v3l-5-3h-4q-3 0-3-3z"/><path d="M12 12v1m7-1v1m-5 2q1.5 2 3 0"/></g>',
-    grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
     close:'<path d="M5 5l14 14M5 19 19 5"/>',
-    pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
-    play:'<path fill="currentColor" d="M6 4v16l14-8z"/>',
     check:'<path stroke-width="3" d="m4 13 5 5L20 6"/>',
     replay:'<path d="M4 9a8.6 8.6 0 1 1-.2 5M4 4v5h5"/>',
-    wink:'<path d="M8 7v3m6 0q2-3 4 0M6 14q6 8 12 0"/><circle cx="12" cy="12" r="10"/>',
     star:'<path fill="#ffdb53" d="M11 2q1-2 2 0l2 6 7 1q1 0 0 1l-5 5 1 6q0 1-1 1l-5-4-6 3q-1 1-1-1l2-6-5-5q-1-1 1-1h6Z"/>'
   };
   function svg(body,box='0 0 24 24',cls='sg-i',line=1.9){
@@ -171,11 +167,19 @@
     return svg(sky+hands+notes+desk+plant+character+laptop+mug,'0 0 480 354','sg-stage',3.5);
   }
 
-  const list = Object.freeze(stories.map(({id,title})=>Object.freeze({id,title})));
+  const list = Object.freeze(stories.map(({id,title,name,time,color,wall,shirt,context,line})=>Object.freeze({id,title,name,time,color,wall,shirt,context,line})));
+  // Bust of one cast member, used by the lobby stage.
+  const portrait=(i,phase='start')=>{
+    const {shirt,color}=stories[i],shoe='<path fill="#fff9de" d="M-58 222H-8v14q0 5-6 5h-48q-9 0-9-7 0-8 13-12Z"/>';
+    const arm='<path fill="'+shirt+'" d="M-62 80Q-110 104-106 158l28 4Q-82 126-54 112Z"/><circle cx="-92" cy="168" r="14" fill="'+color+'"/>';
+    const mirror=part=>part+'<g transform="scale(-1 1)">'+part+'</g>';
+    return svg('<path fill="#61526a" d="M-60 150H60L56 226H8L0 180-8 226H-56Z"/>'+mirror(shoe)+mirror(arm)+
+      '<path fill="'+shirt+'" d="M-72 168Q-86 62 0 62T72 168Q0 182-72 168Z"/><path d="M-36 68Q0 116 36 68" fill="#fff9de"/>'+head(i,phase),'-118 -146 236 390','rp-puppet',4.5);
+  };
   let active = null;
   const button=(cmd,text,css='',label='')=>'<button type="button" data-sg="'+cmd+'" class="sg-btn '+css+'"'+(label?' aria-label="'+label+'" title="'+label+'"':'')+'>'+text+'</button>';
 
-  function open({onExit,onComplete,completed=[]}={}){
+  function open({onExit,onComplete,completed=[],start}={}){
     if(active?.open) return;
     const dialog=document.createElement('dialog');
     active=dialog;
@@ -183,9 +187,9 @@
     const done=new Set([...completed].filter(id=>stories.some(s=>s.id===id)));
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     const first=stories.findIndex(s=>!done.has(s.id));
-    let index=first<0?0:first,branch=-1,ending=-1,picker=false,paused=false,closed=false;
+    let index=stories[start]?start:Math.max(first,0),branch=-1,ending=-1,closed=false;
     const command = (action,label) => button(action,icon(action),'sg-round',label);
-    const restart=()=>{branch=-1;ending=-1;picker=false;render()};
+    const restart=()=>{branch=-1;ending=-1;render()};
     const progress=() => done.size+'/'+stories.length;
     const next=()=>{
       for(let offset=1;offset<stories.length;offset++){
@@ -209,15 +213,6 @@
       [0,1,2].map(n=>'<i class="'+(n<=step?'sg-filled':'')+'"></i>').join('')+
       '</span>'+(step===2?'Đã đổi vai':('Lượt '+(step+1)+'/2'))+'</div>';
     }
-    function showMenu(){
-      return '<section class="sg-picker"><h2 id="sg-title" tabindex="-1">Hôm nay gặp ai?</h2>'+
-        '<p>Chọn một cuộc trò chuyện. Bạn đã thử '+progress()+' tình huống.</p><div class="sg-grid">'+stories.map((s,i)=>{
-          const face=svg(head(i,done.has(s.id)?'end':'start'),'-115 -145 230 260','sg-small-face',4);
-          return '<button data-sg="pick-'+i+'" class="sg-btn sg-tile" style="--sg-tile:'+s.wall+';" type="button">'+
-          (done.has(s.id)?'<span class="sg-stamp" aria-label="Đã chơi">'+icon('check')+'</span>':'')+face+
-          '<span><span class="sg-person">'+s.name+' · '+s.time+'</span><b>'+s.title+'</b></span></button>';
-        }).join('')+'</div>'+button('resume','Tiếp tục cuộc trò chuyện','sg-plain')+'</section>';
-    }
     function replies(options){
       return '<div class="sg-options">'+options.map((c,n)=>button('reply-'+n,
         '<span class="sg-key" aria-hidden="true">'+(n+1)+'</span><span>'+c[0]+'</span>','sg-choice')).join('')+'</div>';
@@ -234,7 +229,7 @@
         '<p class="sg-said"><b>Bạn</b> '+(result?result[0]:choice[0])+'</p>'+(result?'<p class="sg-consequence">'+result[1]+'</p>':'');
       const question='<div class="sg-question"><strong>'+(step===1?'Bạn nói gì tiếp?':'Bạn sẽ đáp thế nào?')+'</strong>'+
         replies(step===1?choice[2]:s.choices)+'</div>';
-      const onward=done.size===stories.length ? button('pick',icon('check')+'Xem lại cả 6 vai','sg-primary','Xem lại sáu tình huống') : button('next','Tình huống tiếp theo','sg-primary');
+      const onward=done.size===stories.length ? button('close',icon('check')+'Về sân khấu','sg-primary') : button('next','Tình huống tiếp theo','sg-primary');
       const outro='<div class="sg-reflection"><strong>'+icon('star')+' Thử ngoài đời</strong><p>'+s.takeaway+'</p>'+
         '<div class="sg-actions">'+onward+
         button('again',icon('replay')+'Thử lại','sg-plain')+'</div></div>';
@@ -243,21 +238,19 @@
     }
     function render(){
       const s=stories[index];
-      dialog.style.setProperty('--sg-bg',picker?'#fff4dc':s.paper);
+      dialog.style.setProperty('--sg-bg',s.paper);
       dialog.style.setProperty('--sg-wall',s.wall);
       dialog.style.setProperty('--sg-shirt',s.shirt);
-      dialog.classList.toggle('sg-paused',paused);
-      dialog.innerHTML='<div class="sg-top"><div class="sg-bar"><div class="sg-brand">'+icon('brand')+'Đổi vai</div>'+
-        '<div class="sg-tools">'+(picker?'':button('pick',icon('grid')+'<span>Tình huống</span> '+progress(),'sg-menu','Chọn tình huống. Đã chơi '+progress()))+
-        (motion.matches?'':command(paused?'play':'pause',paused?'Bật chuyển động':'Tạm dừng chuyển động'))+
-        command('close','Thoát trò chơi')+'</div></div></div>'+
-        '<div class="sg-body">'+(picker?showMenu():scene(s))+'</div>';
+      dialog.innerHTML='<div class="sg-top"><div class="sg-bar"><div class="sg-brand">'+icon('brand')+'Roleplay</div>'+
+        '<div class="sg-tools"><span class="sg-menu">Đã chơi '+progress()+'</span>'+
+        command('close','Về màn chọn vai')+'</div></div></div>'+
+        '<div class="sg-body">'+scene(s)+'</div>';
       if(!dialog.open)dialog.showModal();
       dialog.scrollTop=0;
       dialog.querySelector('#sg-title').focus({preventScroll:true});
     }
     function respond(n){
-      if(picker||ending!==-1)return;
+      if(ending!==-1)return;
       if(branch===-1){branch=n;render();return;}
       ending=n;
       const {id,title}=stories[index];
@@ -272,45 +265,30 @@
       const [action,number]=target.dataset.sg.split('-');
       switch(action){
         case 'close':dismiss();break;
-        case 'pick':
-          if(number===undefined){picker=true;render();}
-          else {index=Number(number);restart();}
-          break;
-        case 'resume':picker=false;render();break;
         case 'again':restart();break;
         case 'reply':respond(Number(number));break;
         case 'next':next();break;
-        case 'pause':case 'play':{
-          paused=!paused;
-          dialog.classList.toggle('sg-paused',paused);
-          target.innerHTML=icon(paused?'play':'pause');
-          const label=paused?'Bật chuyển động':'Tạm dừng chuyển động';
-          target.dataset.sg=paused?'play':'pause';
-          target.title=label;
-          target.setAttribute('aria-label',label);
-          break;
-        }
       }
     });
     dialog.addEventListener('keydown',evt=>{
-      if(evt.metaKey||evt.ctrlKey||evt.altKey||evt.repeat||picker)return;
+      if(evt.metaKey||evt.ctrlKey||evt.altKey||evt.repeat)return;
       if(evt.key==='1'||evt.key==='2'){evt.preventDefault();respond(Number(evt.key)-1);}
     });
     dialog.addEventListener('cancel',evt=>{evt.preventDefault();dismiss()});
     dialog.addEventListener('close',dismiss);
     dialog.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse'||paused||motion.matches||picker)return;
+      if(e.pointerType!=='mouse'||motion.matches)return;
       const x=e.clientX/window.innerWidth-.5,y=e.clientY/window.innerHeight-.5;
       dialog.style.setProperty('--sg-gaze',(x*7).toFixed(2)+'px');
       dialog.style.setProperty('--sg-gaze-y',(y*6).toFixed(2)+'px');
     });
     dialog.className='sg-game';
-    dialog.setAttribute('aria-label','Đổi vai · Trò chơi hội thoại');
+    dialog.setAttribute('aria-label','Roleplay · Trò chơi hội thoại');
     document.documentElement.classList.add('sg-lock');
     document.body.appendChild(dialog);
     render();
   }
-  window.SceneGame=Object.freeze({open,list});
+  window.SceneGame=Object.freeze({open,list,portrait});
 })();
 
 

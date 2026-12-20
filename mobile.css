@@ -1,15 +1,15 @@
 @media(max-width:1180px){
- .wrap{width:90%}.head{width:93%}.brand{font-size:1.65rem}.brand img{width:44px}.head{gap:12px}.right{gap:14px}nav{gap:24px}nav button{font-size:.95rem}.week{gap:16px}.wprize{gap:4px}.wprize span{font-size:1.25rem}.wprize svg{width:49px}.wtitle{gap:12px}.wtitle>svg{width:55px}.moods{gap:6px;width:100%}.mood{font-size:.89rem}
+ .wrap{width:90%}.head{width:93%}.brand{font-size:1.65rem}.brand img{width:44px}.head{gap:12px}nav{gap:24px}nav button{font-size:.95rem}.week{gap:16px}.wprize{gap:4px}.wprize span{font-size:1.25rem}.wprize svg{width:49px}.wtitle{gap:12px}.wtitle>svg{width:55px}.moods{gap:6px;width:100%}.mood{font-size:.89rem}
 }
 @media(max-width:1000px){
- .hero{min-height:auto;grid-template-columns:49% 51%;padding-block:58px}.intro h1{font-size:6.05vw}.brand{font-size:1.55rem}.brand img{width:40px}.head{min-height:78px}.bellbtn{padding:10px}.bellbtn span,.wprize span{display:none}.bellbtn.on:after{left:24px;top:5px}.cta{gap:18px}.primary.big{font-size:1rem;padding:17px 21px}
+ .hero{min-height:auto;grid-template-columns:49% 51%;padding-block:58px}.intro h1{font-size:6.05vw}.brand{font-size:1.55rem}.brand img{width:40px}.head{min-height:78px}.wprize span{display:none}.cta{gap:18px}.primary.big{font-size:1rem;padding:17px 21px}
  .mood{font-size:.81rem}.moods{gap:3px}.week{gap:12px}.weekly{padding:22px}.wtitle{gap:8px}#grid{grid-template-columns:repeat(2,1fr)}.badges{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:820px){
  .wprize{display:none}nav{gap:16px}nav button{font-size:.9rem;gap:6px}.head{min-height:74px}.mood{font-size:.78rem}.mood svg{width:50px}.lead{font-size:.96rem}.cta{gap:15px}.cta .textbtn{font-size:.9rem}.primary.big{padding:15px 17px}.hero{padding-block:44px}.intro h1{margin:20px 0 16px}.wtitle>svg{width:48px}.wtitle h2{font-size:1.4rem}.wtitle span{font-size:.875rem}
 }
 @media(max-width:745px){
- .head{width:90%;min-height:69px}.brand{gap:6px;font-size:1.52rem}.brand img{width:38px}.right{gap:13px}.streak{font-size:.86rem}.streak .icon{width:20px}.bellbtn{padding:8px}.bellbtn.on:after{left:22px}
+ .head{width:90%;min-height:69px}.brand{gap:6px;font-size:1.52rem}.brand img{width:38px}.streak{font-size:.86rem}.streak .icon{width:20px}
  nav{position:fixed;inset:auto 0 0;z-index:22;background:var(--paper);border-top:1px solid var(--border);padding:8px 0 calc(9px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
  nav button{flex-flow:column;font-size:.84rem;gap:4px;padding:3px 6px}nav .active:after,nav button:hover:after{bottom:0;height:6px}
  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.hero{display:flex;flex-direction:column;gap:22px;padding:30px 0 45px}.intro{display:contents}.today{font-size:.9rem;gap:7px}.today svg{width:27px}
@@ -20,9 +20,9 @@
  .entry{grid-template-columns:1fr;gap:8px}.entry>h3{margin-top:6px}.log{padding:18px}.chip{font-size:.85rem;padding:8px 12px}.filters{gap:6px}
  #grid{grid-template-columns:1fr;gap:16px}.miniOpen{padding:22px}.miniOpen h2{margin-top:10px;font-size:1.6rem}
  dialog{padding:26px 20px;max-height:92dvh}dialog h2{font-size:1.97rem}.x{top:9px;right:7px}.actions{gap:12px}.actions .primary,.actions .secondary{font-size:.92rem;padding:14px 17px}
- .switch button{font-size:.82rem}.message{font-size:1rem}.task{padding-left:12px}.daysel button{font-size:.78rem}#toast,#reminder{bottom:95px}
+ .switch button{font-size:.82rem}.message{font-size:1rem}.task{padding-left:12px}#toast{bottom:95px}
 }
-@media(max-width:375px){.head{width:94%}.brand{font-size:1.3rem}.hero{width:92%;gap:18px}.brand img{width:33px}.right{gap:7px}.cta{gap:12px}.primary.big{font-size:.9rem;padding:15px}.mood{font-size:.72rem}.mood svg{width:44px}.lead{font-size:.86rem}.badge{display:block}.row{gap:6px;flex-wrap:wrap}.actions{gap:7px}}
+@media(max-width:375px){.head{width:94%}.brand{font-size:1.3rem}.hero{width:92%;gap:18px}.brand img{width:33px}.cta{gap:12px}.primary.big{font-size:.9rem;padding:15px}.mood{font-size:.72rem}.mood svg{width:44px}.lead{font-size:.86rem}.badge{display:block}.row{gap:6px;flex-wrap:wrap}.actions{gap:7px}}
 .intro h1{line-height:1.1}
 .pink small{display:none}
 .mood:after{opacity:.29}

@@ -92,8 +92,8 @@ function cabinet(){
  <path d="M90 111Q92 91 111 89 307 57 516 89q18 3 22 15-71-22-209-21Q157 83 90 111Z" fill="#43295a" stroke="none"/>
  <g class="led">${littleLamps(96,151,15,31)}${littleLamps(71,99,3,18,true)}${littleLamps(556,99,3,18,true)}</g>
  ${mkStar(120,114,.65,-12)}${mkStar(505,114,.65,13)}
- <text x="314" y="128" text-anchor="middle" fill="#ffd242" style="font:400 53px Cover,sans-serif;letter-spacing:1px" stroke-width="7" paint-order="stroke">MOOD CLUB</text>
- <text x="314" y="124" text-anchor="middle" fill="#fff7dd" style="font:400 53px Cover,sans-serif;letter-spacing:1px" stroke="none">MOOD CLUB</text>
+ <text x="312" y="126" text-anchor="middle" fill="#ffd242" style="font:400 44px Cover,sans-serif;letter-spacing:.4px" stroke-width="7" paint-order="stroke">MOOD MACHINE</text>
+ <text x="312" y="122" text-anchor="middle" fill="#fff7dd" style="font:400 44px Cover,sans-serif;letter-spacing:.4px" stroke="none">MOOD MACHINE</text>
  </g>
  <g class="crown" transform="translate(0 -11) scale(1 .93)"><use href="#sidewing"/><use href="#sidewing" transform="translate(624 0) scale(-1 1)"/>
  ${mkStar(312,56,1.46,-2)}

@@ -3,7 +3,7 @@ const q=(s,el=document)=>el.querySelector(s), main=q('main'),pop=q('#panel'),key
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let memoryOnly=false;
 function read(){try{return JSON.parse(localStorage.getItem(key))||fresh()}catch{memoryOnly=true;return fresh()}}
-let db=read(),today=day(),page='home',filter=-1,query='',timer,detail,remDraft,previousFocus;
+let db=read(),today=day(),page='home',filter=-1,query='',detail,previousFocus;
 const current=()=>db.dates[today]??=blank();
 function toast(s){
  let t=pop.open?q('#panelToast'):q('#toast');
@@ -18,8 +18,8 @@ const tag=c=>`<span class="tag theme${c.group}">${themes[c.group]}</span>`;
 const weeknames=['T2','T3','T4','T5','T6','T7','CN'];
 function render(){
  q('#top').innerHTML=navArcade();
- main.innerHTML=(memoryOnly?'<p class="muted center">Dữ liệu chỉ được giữ trong phiên này.</p>':'')+(page==='home'?home():page==='deck'?library():journey());
- if(page==='deck')grid();setupArc();
+ main.innerHTML=(memoryOnly?'<p class="muted center">Dữ liệu chỉ được giữ trong phiên này.</p>':'')+({home,role:lobby,desk:deskPage,deck:library,journal:journey})[page]();
+ if(page==='deck')grid();setupArc();setupLobby();setupDesk();
 }
 function home(){return stageHome()}
 function weekView(){
@@ -43,7 +43,6 @@ function saveButton(id){return btn('save:'+id,ic('save',21),'iconbtn bookmark','
 function journey(){
  const days=historyOf(db),total=collected(db).size;
  return `<section class="wrap inner"><div class="row"><h1>Hành trình</h1>${btn('privacy',ic('lock',19)+'Dữ liệu của bạn','textbtn')}</div>
- <p class="lead">${days.length} ngày thực hành · ${total}/29 thẻ đã thử · Chuỗi hiện tại ${streak(db,today)} ngày</p>
  ${hub()}${weekView()}<h2 class="sectiontitle">Huy hiệu của bạn</h2><div class="badges">${[[1,'Khởi đầu',days.length,1,'ngày'],[0,'Giữ nhịp',longestRun(db),3,'ngày liên tiếp'],[2,'Khám phá',total,10,'thẻ'],[0,'Trọn bộ',total,29,'thẻ']].map(([i,n,val,goal,u])=>`<div class="badge ${val<goal?'locked':''}">${face(i)}<div><b>${n}</b><span>${val>=goal?'Đã nhận':Math.min(goal,val)+'/'+goal+' '+u}</span></div></div>`).join('')}</div>
  <h2 class="sectiontitle">Nhật ký thực hành</h2>
  ${days.length?days.map(k=>`<div class="entry"><h3>${shortDate(k)}</h3><div>${Object.entries(db.dates[k].logs).reverse().map(([id,l])=>`<article class="log"><div class="row"><div>${tag(cardById(id))}<h3>${cardById(id).title}</h3></div>${btn('log:'+k+':'+id,'Xem lại','secondary')}</div><span class="muted">${l.mood!=null?moods[l.mood]+' · ':''}${l.mode?'Cùng đồng nghiệp':'Cho mình'}</span>${l.note?'<p>'+esc(l.note)+'</p>':''}</article>`).join('')}</div></div>`).join(''):`<div class="empty"><p>Hoàn thành một bài để nhận dấu đầu tiên trong tuần.</p>${btn('home','Về hôm nay','primary')}</div>`}</section>`
@@ -54,7 +53,7 @@ function show(s,cls=''){
  pop.scrollTop=0;q('.x',pop).focus({preventScroll:true});
 }
 function close(){
- pop.close();document.body.classList.remove('modal');detail=null;remDraft=null;
+ pop.close();document.body.classList.remove('modal');detail=null;
  if(previousFocus)q('[data-act="'+previousFocus+'"]')?.focus({preventScroll:true})
 }
 function draw(again=false){
@@ -89,7 +88,7 @@ function complete(){
  if(!old&&current().pick===null){current().pick=id;current().seen.push(id)}
  persist();render();
  if(old){close();toast('Đã lưu thay đổi.');return}
- let n=collected(db).size;const giftsNew=gifts().filter(n=>!giftsBefore.includes(n));chime([523,659,784,1046,1318],.105);
+ let n=collected(db).size;const giftsNew=gifts().filter(n=>!giftsBefore.includes(n));
  show(`<div class="winart">${sticker}</div><h2 id="ptitle">${first?'Một dấu cho hôm nay!':'Thêm một lần thực hành!'}</h2><p>Bạn đã thử ${n}/29 thẻ và thực hành ${historyOf(db).length} ngày.</p><p class="message">${n===29?'Bạn đã mở khóa huy hiệu Trọn bộ!':n===1?'Bạn đã nhận huy hiệu Khởi đầu!':n===10?'Bạn đã nhận huy hiệu Khám phá!':streak(db,today)===3&&first&&longestRun(db)===3?'Bạn đã nhận huy hiệu Giữ nhịp!':'Hẹn gặp bạn ở lá thẻ tiếp theo.'}</p><div class="actions">${btn('desk',ic('desk',21)+(giftsNew.length?'Mở quà · '+giftsNew[0]:'Góc bàn'),'primary')}${btn('journal','Xem hành trình','textbtn')}</div>`,'center win');confetti(pop,.5,.27,42)
 }
 

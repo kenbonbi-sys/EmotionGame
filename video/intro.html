@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Emotion Claw Machine · Video mở đầu</title>
+<!-- HyperFrames composition. build.py copies the game's own art scripts and fonts next to this file, then renders wide and tall. -->
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#2c1c46}
+*{box-sizing:border-box;margin:0}
+html,body{background:#ffe2c9;overflow:hidden}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font:500 30px/1.4 Be,sans-serif;color:var(--ink);background:#ffe2c9}
+.tall #root{width:1080px;height:1920px}
+#root>div,#root>svg{position:absolute}
+#root>.full{inset:0}
+svg{display:block;overflow:visible}
+/* rooms */
+#office{background:radial-gradient(#ffffff70 3px,transparent 4px) 0 0/44px 44px,linear-gradient(#ffd9bd,#fff0d4)}
+#office i{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#f4aa68,#ffc88a);border-top:6px solid var(--ink)}
+#win{position:absolute;left:120px;top:290px;width:400px}.tall #win{display:none}
+#storm{background:radial-gradient(#fff6 3px,transparent 4px) 0 0/46px 46px,linear-gradient(#8478e1,#c1a7ff 54%,#f0c4fa)}
+#sky{background:radial-gradient(#fffff9 3px,transparent 4px) 0 0/34px 34px,linear-gradient(#99dbff,#ceeffd 56%,#fff2dc 86%)}
+#sky .floor{position:absolute;inset:auto 0 0;height:15%;background:#d6c8fa;border-top:6px solid #8475af}
+.tall #sky .floor{height:24%}
+.cloud{position:absolute;width:520px}
+/* chat */
+#phone{left:1130px;top:105px;width:560px;height:870px;background:#fffdf6;border:8px solid var(--ink);border-radius:64px;box-shadow:0 18px 0 var(--ink);overflow:hidden;transform-origin:50% 60%}
+.tall #phone{left:200px;top:390px;width:680px;height:850px}
+#phone header{display:flex;align-items:center;gap:18px;padding:30px 34px 20px;border-bottom:4px solid var(--ink);background:#e9dcff;font:800 42px/1 Baloo}
+#phone header svg{width:78px;height:78px}
+#phone header small{display:block;font:600 22px/1.2 Be;color:#5d4b8c;margin-top:7px}
+#msgs{position:absolute;inset:132px 26px 34px}
+.msg{max-width:88%;padding:18px 28px;border:4px solid var(--ink);border-radius:32px;font:600 32px/1.34 Be;align-self:flex-start;background:#fff;border-bottom-left-radius:8px;transform-origin:0 100%}
+.me{align-self:flex-end;background:#ffda59;border-radius:32px;border-bottom-right-radius:8px;transform-origin:100% 100%}
+.file{padding:14px;width:340px}.file svg{width:100%}
+#u1{font:800 92px/1 Baloo;padding:22px 46px 26px}
+#d1{position:absolute;left:0;bottom:0;display:flex;gap:12px;padding:26px 30px}#d1 b{width:18px;height:18px;border-radius:50%;background:#8b7cae}
+#chat1,#chat2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+#bus{padding:10px;width:430px}.tall #bus{width:500px}
+/* you */
+#you{left:300px;top:400px;width:680px;transform-origin:50% 92%}
+.tall #you{left:235px;top:1310px;width:610px}
+/* words */
+.cap{left:110px;top:64px;width:1000px;font:800 96px/1.06 Baloo;letter-spacing:-.035em;color:#fffceb;-webkit-text-stroke:22px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 9px 0 var(--ink))}
+.cap em{font-style:normal;color:#ffda4d}
+.tall .cap{left:30px;top:118px;width:1020px;text-align:center;font-size:108px}
+#root .mid{left:0;width:100%;text-align:center;top:400px;font-size:210px;-webkit-text-stroke-width:40px}
+.tall #root .mid{top:820px}
+.think{position:absolute;padding:20px 34px;background:#fffbf1;border:5px solid var(--ink);border-radius:60px;font:800 46px/1.15 Baloo;white-space:nowrap;box-shadow:0 8px 0 var(--ink)}
+.plushy{position:absolute;width:230px;height:230px;left:845px;top:425px}
+.tall .plushy{left:425px;top:845px}
+/* machine */
+#machine{width:820px;left:830px;top:72px;transform-origin:49.5% 42.5%}
+.tall #machine{width:960px;left:60px;top:520px}
+#machine button,#end button{display:none}
+#tag{left:640px;top:500px;background:#ff8882;padding:12px 36px 16px;border:6px solid var(--ink);border-radius:26px;font:800 74px/1.1 Baloo;box-shadow:0 9px 0 var(--ink);transform-origin:100% 50%}
+.tall #tag{left:330px;top:1700px;transform-origin:50% 0}
+/* card */
+#card{left:660px;top:120px;width:600px;height:820px;perspective:2400px}
+.tall #card{left:170px;top:470px;width:740px;height:980px}
+#card .in{position:absolute;inset:0;border:7px solid var(--ink);border-radius:54px;background:#fff6dc;box-shadow:0 16px 0 var(--ink);padding:54px 50px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
+#card .in svg{width:250px;height:250px}.tall #card .in svg{width:330px;height:330px}
+#card h2{font:800 78px/1.02 Baloo;letter-spacing:-.04em}#card p{font:500 36px/1.42 Be}.tall #card h2{font-size:96px}.tall #card p{font-size:43px}
+#card .chip{background:#ffda61;border:4px solid var(--ink);border-radius:20px 13px 19px 9px;padding:5px 22px;font:700 28px/1.4 Be;rotate:-2deg}
+/* end */
+#title{left:110px;top:225px;font:800 186px/.95 Baloo;letter-spacing:-.055em;rotate:-4deg}
+#title span{display:block;color:#fffceb;-webkit-text-stroke:30px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 13px 0 var(--ink));white-space:nowrap;padding-right:30px}
+#title span+span{color:#ffda4d;margin-left:40px;font-size:.8em}
+.tall #title{left:0;width:1080px;top:130px;text-align:center;font-size:200px;rotate:-3deg}.tall #title span{padding:0}.tall #title span+span{margin:0;font-size:.8em}
+#crew{left:130px;top:650px;display:flex;gap:16px}#crew svg{width:140px}
+.tall #crew{left:80px;top:1560px;gap:20px}.tall #crew svg{width:168px}
+#end{left:1040px;top:96px;width:770px}.tall #end{left:170px;top:600px;width:740px}
+#by{left:140px;top:862px;display:flex;align-items:center;gap:18px;font:800 54px/1 Baloo}.tall #by{left:0;width:1080px;justify-content:center;top:1785px;font-size:58px}
+#by img{width:72px}
+#white{background:#fffbf1}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="20" data-fps="30">
+ <div id="office" class="full"><i></i><svg id="win" viewBox="0 0 300 270" stroke="#2c1c46" stroke-width="5" stroke-linejoin="round" fill="none"><rect width="300" height="262" rx="8" fill="#fff4dc"/><rect x="20" y="20" width="260" height="222" fill="#a7def9"/><circle cx="206" cy="78" r="34" fill="#ffdb53"/><path d="M20 242v-70h44v-34h50v64h40v-44h52v28h40v-40h34v96Z" fill="#b8a5dd"/><path d="M150 20v222M20 128h260" stroke="#fff4dc" stroke-width="14"/><path d="M143 20v222M157 20v222M20 121h260M20 135h260" stroke-width="3"/></svg></div>
+ <div id="storm" class="full"></div>
+ <div id="sky" class="full"><div class="floor"></div></div>
+ <svg id="you" viewBox="0 0 600 640" fill="none" stroke="#2c1c46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></svg>
+ <div id="phone"><header><svg id="anface" viewBox="-110 -110 220 220"></svg><div>An<small><span id="on">Đang hoạt động</span></small></div></header><div id="msgs">
+  <div id="chat1"><div class="msg me file" id="f1"><svg viewBox="0 0 300 150" fill="none" stroke="#2c1c46" stroke-width="5"><rect width="300" height="150" rx="16" fill="#fff6dc"/><rect x="24" y="24" width="104" height="102" rx="12" fill="#ff9eb9"/><circle cx="76" cy="74" r="26" fill="#ffda59"/><path d="M156 42h112M156 74h84M156 106h100" stroke-width="10" stroke-linecap="round" stroke="#b9a7e6"/></svg></div>
+   <div class="msg me" id="m1">Mất cả tuần mới xong!</div><div class="msg" id="u1">Ừ.</div><div class="msg" id="d1"><b></b><b></b><b></b></div></div>
+  <div id="chat2"><div class="msg me" id="m2">Bản này có gì chưa ổn hả An?</div><div class="msg" id="bus"></div><div class="msg" id="m3">Đang bám tay vịn nè!</div></div></div></div>
+ <div id="balls" class="full"></div><div id="thinks" class="full"></div>
+ <div id="machine"></div>
+ <div id="tag">Căng thẳng</div>
+ <div id="card"><div class="in"><span class="chip">Điều tiết cảm xúc</span><span id="cardface"></span><h2>Khoan<br>bấm gửi</h2><p>Một tin nhắn có thể chờ bạn bình tĩnh lại.</p></div></div>
+ <div class="cap" id="c1">9 giờ 12 sáng.</div>
+ <div class="cap" id="c2">An trả lời<br>đúng <em>một chữ.</em></div>
+ <div class="cap" id="c3">Thế là trong đầu<br><em>nổi bão.</em></div>
+ <div class="cap mid" id="c4">Khoan!</div>
+ <div class="cap" id="c5">Gắp thử một<br>cảm xúc ra <em>xem.</em></div>
+ <div class="cap" id="c6">Rồi hỏi lại<br><em>một câu.</em></div>
+ <div class="cap" id="c7">À, An đang đi<br><em>xe buýt!</em></div>
+ <div id="end"></div>
+ <div id="title"><span>Emotion</span><span>Claw Machine</span></div>
+ <div id="crew"></div>
+ <div id="by"><img src="logo.svg" alt="">Getting Closer</div>
+ <div id="white" class="full"></div>
+ <!--AUDIO-->
+</div>
+<script src="gsap.min.js"></script><script src="cards.js"></script><script src="art.js"></script><script src="claw.js"></script><script src="scene.js"></script>
+<script>
+const tall=document.documentElement.classList.contains('tall'),$=s=>document.querySelector(s),H=tall?1920:1080;
+const plushSvg=(i,k)=>`<svg viewBox="-3 -3 106 106">${plush(i,k)}</svg>`;
+/* the player: same ink line, soft shapes and cheeks as the rest of the cast */
+$('#you').innerHTML=`<path fill="#8f7be0" d="M92 640Q84 432 300 424 516 432 508 640Z"/><path d="M188 640v-84M412 640v-84"/><path d="M232 436Q300 512 368 436" fill="#b9a7f4"/>
+<g id="yhead"><path fill="#5a3b4b" d="M98 214Q84 40 300 34 516 40 502 214 516 330 470 330L130 330Q84 330 98 214Z"/><circle cx="300" cy="24" r="46" fill="#5a3b4b"/><path d="M268 62q32 16 64 0" stroke="#ff9eb9" stroke-width="16"/>
+<path fill="#ffd0a1" d="M134 244Q134 150 206 138 300 176 420 130 466 168 466 246 470 420 300 424 130 420 134 244Z"/><g fill="#ff8f8a" stroke="none"><ellipse cx="184" cy="316" rx="30" ry="18"/><ellipse cx="416" cy="316" rx="30" ry="18"/></g>
+<g id="exHappy"><g fill="#2c1c46" stroke="none"><ellipse cx="226" cy="262" rx="14" ry="22"/><ellipse cx="374" cy="262" rx="14" ry="22"/></g><path fill="#2c1c46" d="M256 318Q300 330 344 318 336 374 300 374 264 374 256 318Z"/><path d="M280 356q20-10 40 0" stroke="#ff808e" stroke-width="12"/></g>
+<g id="exWorry"><g fill="#2c1c46" stroke="none"><ellipse cx="232" cy="268" rx="9" ry="14"/><ellipse cx="368" cy="268" rx="9" ry="14"/></g><path d="M196 232q30-4 46-26M404 232q-30-4-46-26M254 352q14-18 30 0t30 0 30 0"/><path fill="#bfeaff" d="M454 190q-26 40 0 44 26-4 0-44Z" stroke-width="7"/></g>
+<g id="exCalm"><path d="M204 264q22 22 44 0M352 264q22 22 44 0M262 330q38 34 76 0"/></g></g>`;
+const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,''),anBust=inner(SceneGame.portrait(0,'start')),anHappy=inner(SceneGame.portrait(0,'end'));
+$('#anface').innerHTML='<defs><clipPath id="avc"><circle r="100"/></clipPath></defs><circle r="104" fill="#bcb4f7" stroke="#2c1c46" stroke-width="10"/><g clip-path="url(#avc)"><g fill="none" color="#2c1c46" stroke="#2c1c46" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 14) scale(.82)">'+anBust+'</g></g>';
+$('#bus').innerHTML=`<svg viewBox="0 0 400 300" fill="none" color="#2c1c46" stroke="#2c1c46" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><defs><clipPath id="bc"><rect width="400" height="300" rx="20"/></clipPath></defs><g clip-path="url(#bc)"><rect width="400" height="300" fill="#ffe08a"/><rect x="-20" y="46" width="200" height="130" rx="18" fill="#a7def9"/><rect x="212" y="46" width="220" height="130" rx="18" fill="#a7def9"/><g id="town"><path d="M-30 176v-50h40v-26h36v46h44v-34h40v64ZM230 176v-64h44v30h36v-50h60v84Z" fill="#b8a5dd"/></g><path d="M-10 20H410" stroke-width="13" stroke="#8d84b5"/><path d="M-5 250H405V305H-5Z" fill="#ff9f7f"/>
+<g id="ride"><path d="M262 20v52" stroke-width="12"/><circle cx="262" cy="94" r="23" stroke-width="13" stroke="#fff"/><circle cx="262" cy="94" r="30"/><circle cx="262" cy="94" r="16"/><g transform="translate(172 196) scale(.82)"><path d="M50 96Q112 44 98-104l-26 2Q80 10 34 66Z" fill="#ffdf64"/>${anHappy}<circle cx="94" cy="-112" r="19" fill="#ffb0cd"/></g></g></g></svg>`;
+/* storm cast */
+const spots=tall?[[-330,-380],[330,-300],[-350,330],[350,420],[30,-470],[-40,620],[-400,-20],[400,40]]:[[-640,-160],[600,-270],[-700,240],[640,260],[180,-340],[250,330],[-360,60],[390,-20]];
+const kinds=[4,3,0,1,2,4,3,2];
+$('#balls').innerHTML=kinds.map((k,i)=>`<div class="plushy" id="b${i}">${plushSvg(k,'st'+i)}</div>`).join('');
+const thoughts=tall?[['An giận mình hả?',50,724],['Chắc tệ lắm…',640,1520],['Mình làm sai gì ta?',70,1735],['Hay là bỏ hết?',610,802]]:[['An giận mình hả?',90,520],['Chắc tệ lắm…',1500,424],['Mình làm sai gì ta?',190,935],['Hay là bỏ hết?',1400,950]];
+$('#thinks').innerHTML=thoughts.map(([t,x,y],i)=>`<div class="think" id="t${i}" style="left:${x}px;top:${y}px">${t}</div>`).join('');
+$('#machine').innerHTML=cabinet();
+$('#end').innerHTML=cabinet().replace(/id="([^"]+)"/g,'id="e-$1"').replace(/url\(#([^)]+)\)/g,'url(#e-$1)').replace(/href="#([^"]+)"/g,'href="#e-$1"');
+$('#cardface').innerHTML=plushSvg(1,'cf');
+$('#crew').innerHTML=[0,1,2,3,4].map(i=>plushSvg(i,'cr'+i)).join('');
+$('#sky').insertAdjacentHTML('afterbegin',[[-4,7,1],[33,15,.7],[78,4,1.05],[60,42,.75],[8,52,.8]].map(([x,y,s],i)=>`<svg class="cloud" id="cl${i}" style="left:${x}%;top:${y}%;width:${520*s}px" viewBox="0 0 300 118"><path fill="#fffce8" d="M12 103Q5 84 37 84 31 42 85 52 102-7 161 7 209 16 208 57 254 39 263 84 295 81 293 103Z"/></svg>`).join(''));
+
+const tl=gsap.timeline({paused:true}),pop=(s,t,v={})=>tl.fromTo(s,{scale:0,autoAlpha:0},{scale:1,autoAlpha:1,duration:.42,ease:'back.out(2.1)',...v},t);
+const capIn=(s,t)=>tl.fromTo(s,{y:70,autoAlpha:0,rotation:-5},{y:0,autoAlpha:1,rotation:-2,duration:.42,ease:'back.out(1.9)'},t),capOut=(s,t)=>tl.to(s,{y:-50,autoAlpha:0,duration:.2,ease:'power2.in'},t);
+gsap.set(['#storm','#sky','#machine','#tag','#card','#end','#title','#crew','#by','#exWorry','#exCalm','.cap','.think','.plushy','#chat2','.msg'],{autoAlpha:0});
+
+/* A · context, 0 to 4.4 */
+tl.to('#white',{autoAlpha:0,duration:.35},0);
+tl.fromTo('#phone',{y:H*.9,rotation:9},{y:0,rotation:2.2,duration:.75,ease:'back.out(1.25)'},.05);
+tl.fromTo('#you',{y:520},{y:0,duration:.6,ease:'back.out(1.4)'},.15);
+capIn('#c1',.35);pop('#f1',.75);pop('#m1',1.05);
+tl.to('#yhead',{y:-12,rotation:3,svgOrigin:'300 424',duration:.28,yoyo:true,repeat:3,ease:'sine.inOut'},.8);
+pop('#d1',1.6,{duration:.3});tl.to('#d1 b',{y:-12,duration:.16,stagger:.09,yoyo:true,repeat:3,ease:'sine.inOut'},1.68);
+tl.set('#d1',{autoAlpha:0},2.3);pop('#u1',2.3,{duration:.5,ease:'back.out(3)'});
+capOut('#c1',2.15);capIn('#c2',2.45);
+tl.set('#exHappy',{autoAlpha:0},2.62).set('#exWorry',{autoAlpha:1},2.62);
+tl.to('#yhead',{rotation:-7,y:12,svgOrigin:'300 424',duration:.35,ease:'power2.out'},2.62);
+tl.to('#phone',{scale:1.1,rotation:-1.5,duration:1.4,ease:'power1.inOut'},2.8);
+tl.to('#u1',{scale:1.16,duration:.5,yoyo:true,repeat:1,ease:'sine.inOut'},3.2);
+tl.to('#you',{x:-6,duration:.05,yoyo:true,repeat:13},3.5);
+capOut('#c2',4.2);
+
+/* B · the storm, 4.4 to 8 */
+tl.to('#phone',{x:tall?0:900,y:tall?-1500:0,rotation:24,duration:.4,ease:'power2.in'},4.3);
+tl.set('#phone',{autoAlpha:0},4.72).set('#phone',{autoAlpha:1},14.5);
+tl.to('#storm',{autoAlpha:1,duration:.35},4.35);
+tl.to('#you',{x:tall?0:320,y:tall?-600:-60,scale:.86,duration:.5,ease:'back.out(1.2)'},4.45);
+capIn('#c3',4.65);
+kinds.forEach((k,i)=>{const [x,y]=spots[i],t=4.6+i*.16,a=i%2?1:-1;
+ tl.fromTo('#b'+i,{x:0,y:tall?60:20,scale:.1,rotation:0,autoAlpha:0},{x,y,scale:1.05+(i%3)*.16,rotation:a*28,autoAlpha:1,duration:.5,ease:'back.out(1.5)'},t);
+ tl.to('#b'+i,{keyframes:[{x:x+a*46,y:y-60,rotation:a*-20},{x:x*.9,y:y*1.08,rotation:a*34},{x:x*1.06,y:y*.88,rotation:a*-32},{x:x*.95,y:y*1.04,rotation:a*16}],duration:7.4-t,ease:'sine.inOut'},t+.5)});
+[0,1,2,3].forEach(i=>{const t=5.15+i*.42;pop('#t'+i,t,{duration:.34});tl.to('#t'+i,{x:i%2?26:-26,y:i%2?-20:22,rotation:i%2?5:-5,duration:7.55-t,ease:'sine.inOut'},t+.34)});
+tl.to('#you',{rotation:2.4,duration:.07,yoyo:true,repeat:29,ease:'none'},5.8);
+tl.to('#storm',{scale:1.16,duration:3.4,ease:'power1.in'},4.5);
+
+/* C · stop, pull back, grab one, 8 to 12.5 */
+capOut('#c3',7.75);
+tl.set(['#you','#thinks','.plushy'],{autoAlpha:0},8);
+tl.set('#machine',{autoAlpha:1,scale:tall?3.6:3.5,x:tall?0:-280},8);
+tl.fromTo('#c4',{scale:1.7,autoAlpha:0},{scale:1,autoAlpha:1,duration:.22,ease:'power3.out'},8.02);capOut('#c4',8.85);
+tl.to('#machine',{scale:1,x:0,duration:1.05,ease:'back.out(1.15)'},8.95);
+tl.set('#sky',{autoAlpha:1},8.96);
+capIn('#c5',9.5);
+const fx=478,fy=372;
+gsap.set('#clawRack',{attr:{transform:'translate(318 0)'}});gsap.set('#clawArm',{attr:{transform:'translate(0 222)'}});
+gsap.set('#fingerL',{attr:{transform:'rotate(7 -12 5)'}});gsap.set('#fingerR',{attr:{transform:'rotate(-7 12 5)'}});
+gsap.set('#tether',{attr:{d:'M0 190V222'}});gsap.set('#wire',{attr:{d:'M-2 190V222'}});
+const drop=(y,t,d,e='sine.inOut')=>{tl.to('#clawArm',{attr:{transform:`translate(0 ${y})`},duration:d,ease:e},t);tl.to('#tether',{attr:{d:`M0 190V${y}`},duration:d,ease:e},t);tl.to('#wire',{attr:{d:`M-2 190V${y}`},duration:d,ease:e},t)};
+const grip=(a,t,d=.2)=>{tl.to('#fingerL',{attr:{transform:`rotate(${a} -12 5)`},duration:d},t);tl.to('#fingerR',{attr:{transform:`rotate(${-a} 12 5)`},duration:d},t)};
+tl.to('#clawRack',{attr:{transform:`translate(${fx} 0)`},duration:.45,ease:'sine.inOut'},9.75);grip(14,9.95);
+tl.to('#lever',{attr:{transform:'rotate(16 192 523)'},duration:.3,ease:'back.out(2)'},9.75);
+drop(fy-48,10.2,.42,'power2.in');grip(-12,10.62);
+const toy='#toy4';
+tl.to(toy,{attr:{transform:`translate(${fx} 257)`},duration:.55,ease:'sine.inOut'},10.86);drop(209,10.86,.55);
+pop('#tag',11.2,{duration:.38});tl.to('#tag',{rotation:-4,duration:.4,yoyo:true,repeat:1,ease:'sine.inOut'},11.6);
+tl.to('#clawRack',{attr:{transform:'translate(312 0)'},duration:.38,ease:'sine.inOut'},11.5);tl.to(toy,{attr:{transform:'translate(312 257)'},duration:.38,ease:'sine.inOut'},11.5);
+grip(14,11.95,.12);tl.to(toy,{attr:{transform:'translate(312 560)'},duration:.34,ease:'power2.in'},12);
+tl.to('#cab',{scaleX:1.018,scaleY:.968,svgOrigin:'325 705',duration:.1,yoyo:true,repeat:1},12.3);
+tl.fromTo('#prize',{scaleY:1,svgOrigin:'310 618'},{scaleY:1.8,svgOrigin:'310 618',duration:.2,ease:'back.out(3)'},12.36);
+capOut('#c5',12.2);tl.to('#tag',{scale:0,autoAlpha:0,duration:.2},12.2);
+
+/* D · the card, then one better question, 12.5 to 17.4 */
+tl.fromTo('#card',{autoAlpha:0,scale:.12,x:tall?0:280,y:tall?520:370,rotation:-24},{autoAlpha:1,scale:1,x:0,y:0,rotation:-2,duration:.6,ease:'back.out(1.35)'},12.5);
+tl.fromTo('#card .in',{rotationY:-100},{rotationY:0,duration:.6,ease:'power2.out'},12.5);
+tl.to('#card',{rotation:1.5,duration:1.3,ease:'sine.inOut'},13.1);
+tl.to('#cardface svg',{scale:1.09,transformOrigin:'50% 80%',duration:.55,yoyo:true,repeat:1,ease:'sine.inOut'},13.1);
+tl.to('#card',{y:-H*1.1,rotation:14,duration:.4,ease:'power2.in'},14.3);
+tl.set(['#machine','#sky','#storm','#chat1'],{autoAlpha:0},14.5).set('#chat2',{autoAlpha:1},14.5);
+tl.set('#exWorry',{autoAlpha:0},14.5).set('#exCalm',{autoAlpha:1},14.5);
+tl.fromTo('#you',{autoAlpha:1,x:0,y:420,scale:1,rotation:0},{autoAlpha:1,x:0,y:0,scale:1,rotation:0,duration:.5,ease:'back.out(1.4)',immediateRender:false},14.5);
+tl.fromTo('#phone',{x:0,y:H*.9,rotation:8,scale:1},{x:0,y:0,rotation:1.6,scale:1,duration:.55,ease:'back.out(1.2)',immediateRender:false},14.5);
+tl.to('#yhead',{rotation:0,y:0,svgOrigin:'300 424',duration:.3},14.5);
+capIn('#c6',14.75);pop('#m2',15);capOut('#c6',15.8);
+pop('#bus',15.95,{duration:.5});pop('#m3',16.4);capIn('#c7',16.02);
+tl.set('#exCalm',{autoAlpha:0},16.15).set('#exHappy',{autoAlpha:1},16.15);
+tl.to('#yhead',{y:-16,rotation:4,svgOrigin:'300 424',duration:.18,yoyo:true,repeat:5,ease:'sine.inOut'},16.2);
+tl.to('#ride',{rotation:4,svgOrigin:'262 20',duration:.4,yoyo:true,repeat:3,ease:'sine.inOut'},16);tl.to('#town',{x:-30,duration:1.6,ease:'none'},15.95);
+
+/* E · title, 17.4 to 20 */
+tl.to(['#phone','#you','#c7'],{y:H,duration:.35,ease:'power2.in'},17.3).set(['#phone','#you','#c7'],{autoAlpha:0},17.66);
+tl.to('#sky',{autoAlpha:1,duration:.25},17.4);
+tl.fromTo('#end',{y:H,autoAlpha:1},{y:0,autoAlpha:1,duration:.6,ease:'back.out(1.1)',immediateRender:false},17.45);
+tl.set('#title',{autoAlpha:1},17.6);
+tl.fromTo('#title span',{scale:.2,autoAlpha:0,transformOrigin:tall?'50% 60%':'10% 60%'},{scale:1,autoAlpha:1,duration:.45,stagger:.18,ease:'back.out(2)'},17.65);
+tl.set('#crew',{autoAlpha:1},18.1);tl.fromTo('#crew svg',{y:160,scale:.3,autoAlpha:0},{y:0,scale:1,autoAlpha:1,duration:.36,stagger:.08,ease:'back.out(2.2)'},18.15);
+tl.to('#crew svg',{y:-26,duration:.17,stagger:.07,yoyo:true,repeat:1,ease:'sine.out'},18.95);
+tl.fromTo('#by',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.35},18.6);
+[0,1,2,3,4].forEach(i=>tl.fromTo('#cl'+i,{x:-40-i*12},{x:60+i*14,duration:11.2,ease:'none'},8.8));
+for(const t of [5.6,6.8,9.4,10.5,13.6,18.6,19.4])tl.to('.eyes',{scaleY:.08,transformOrigin:'50% 50%',duration:.06,yoyo:true,repeat:1},t);
+tl.set({},{},20);
+window.__timelines=window.__timelines||{};window.__timelines.root=tl;
+</script>
+</body>
+</html>

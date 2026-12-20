@@ -1,0 +1,12 @@
+dialog.intro{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--ink);overflow:hidden;transition:opacity .3s}
+dialog.intro[open]{animation:none}dialog.intro:after{display:none}dialog.intro::backdrop{background:var(--ink)}
+dialog.intro.out{opacity:0}
+.intro video{display:block;width:100%;height:100%;object-fit:contain}
+.intro button{position:absolute;z-index:2;background:var(--paper);border:2.5px solid var(--ink);border-radius:40px;padding:9px 20px;font-weight:700;box-shadow:0 3px var(--ink)}
+.intro button:hover{background:#ffda59}.intro button:focus-visible{outline-color:#ffda59}
+.introSkip{right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
+.introSound{left:max(18px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom))}
+.intro .introPlay{inset:0;margin:auto;width:max-content;height:max-content;padding:20px 36px;font:800 1.7rem Baloo,sans-serif;background:#ffda59}
+.introPlay[hidden]{display:none}
+.introBar{position:absolute;z-index:1;inset:auto 0 0;height:7px;background:#ffffff38}.introBar i{display:block;height:100%;background:#ffda59;transform-origin:0 50%;scale:0 1}
+@media(max-width:860px){.intro button{padding:7px 15px;font-size:.92rem}.introSkip{top:max(10px,env(safe-area-inset-top))}.introSound{bottom:max(17px,env(safe-area-inset-bottom))}}

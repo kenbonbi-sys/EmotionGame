@@ -4,17 +4,13 @@ body.arcade:after{opacity:.18}
 header{background:#fffbef;border-bottom:2.5px solid var(--ink);position:relative;z-index:15}
 .head{width:min(94%,1440px);min-height:var(--head);gap:14px}
 .brand{font:800 clamp(1.4rem,2.1vw,2rem)/1 Baloo,sans-serif;letter-spacing:-.045em}
-.brand img{width:47px}.right{gap:10px}
+.brand img{width:47px}
 nav{gap:clamp(3px,.55vw,10px)}
 nav button{font-weight:700;font-size:clamp(.875rem,1.13vw,1.03rem);gap:7px;border:2px solid transparent;border-radius:40px;padding:10px clamp(10px,1.1vw,20px)}
 nav .active:after,nav button:hover:after{display:none}
-nav .active,.rbtn{border:2px solid var(--ink);background:#ffda59;box-shadow:0 3px var(--ink)}
+nav .active{border:2px solid var(--ink);background:#ffda59;box-shadow:0 3px var(--ink)}
 nav button:not(.active):hover{background:#efe5fc;transform:translateY(-2px)}
-.rbtn{padding:0;border-radius:50%;width:43px;height:43px;background:#fffdf4;box-shadow:0 2px var(--ink)}
-.rbtn:hover{transform:translateY(-3px);background:#ffdfef}
-.rbtn[aria-pressed=true]{background:#b9ebd4}
-.rbtn .icon{stroke-width:2.3}
-.motionButton{width:36px;height:36px;border:0;background:transparent;box-shadow:none}
+
 .arc-home{overflow:hidden;position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100svh - var(--head) - 2px);--tile:14%;--tone:#99dbff}
 .arc-world,.arc-sky,.arc-grain,.weather{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .arc-sky{background:linear-gradient(180deg,transparent,#ceeffd 54%,#fff2dc 86%),var(--tone);transition:background-color .9s}
@@ -119,13 +115,13 @@ dialog#panel .primary{background:var(--yellow);color:var(--ink);border:2px solid
 dialog#panel .primary:hover{box-shadow:0 5px var(--ink),inset 0 -4px #ffaf44}
 dialog#panel .tag{border:1.5px solid;rotate:-2deg}
 @media(max-width:1130px){
- :root{--head:74px}.head{gap:7px;width:96%}.brand{gap:6px}.brand img{width:40px}.right{gap:7px}nav button{font-size:.88rem;padding:9px 10px;gap:5px}nav{gap:2px}.rbtn{width:39px;height:39px}.motionButton{width:26px}
+ :root{--head:74px}.head{gap:7px;width:96%}.brand{gap:6px}.brand img{width:40px}nav button{font-size:.88rem;padding:9px 10px;gap:5px}nav{gap:2px}
  .arc-flex{width:91%;min-height:590px}.arc-title{font-size:min(8.8vw,12vh)}.ask{font-size:1.55rem}.arc-bottom{left:6%}.pickers .mood svg{width:6.6vw}.pickers .mood{font-size:.88rem}.stamp{font-size:.93rem}.pickers{margin-block:15px 32px}.playBtn{font-size:1.36rem;padding:14px 22px}.helpBtn{font-size:1rem}.arc-actions{gap:20px}.arc-info{bottom:-22px}
 }
 @media(min-width:861px) and (max-height:760px){
  :root{--head:69px}.arc-flex{min-height:592px;padding:10px 0 28px}.arc-title{margin:16px 0 24px;font-size:min(8vw,12.8vh)}.pickers{margin:12px 0 24px}.playBtn{padding-block:12px}.left-game{padding-bottom:7%}.arc-bottom{bottom:17px}
 }
-@media(min-width:861px) and (max-width:985px){nav .icon{display:none}.pickers .mood{font-size:.82rem}.pickers .mood span{padding-inline:3px}.brand{font-size:1.27rem}.helpBtn{font-size:.92rem}.playBtn{font-size:1.18rem}.pickers .mood svg{width:58px}.arc-actions{gap:15px}.pickers{width:103%}.rbtn{width:35px;height:35px}.motionButton{width:22px}}
+@media(min-width:861px) and (max-width:985px){nav .icon{display:none}.pickers .mood{font-size:.82rem}.pickers .mood span{padding-inline:3px}.brand{font-size:1.27rem}.helpBtn{font-size:.92rem}.playBtn{font-size:1.18rem}.pickers .mood svg{width:58px}.arc-actions{gap:15px}.pickers{width:103%}}
 
 .arc-title>svg{position:absolute}
 .arc-title span:nth-child(2){margin-left:.22em}
@@ -152,7 +148,7 @@ dialog#panel .tag{border:1.5px solid;rotate:-2deg}
  :root{--head:61px;--nav:70px}
  body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
  .head{width:92%;gap:6px}.brand{font-size:1.46rem;gap:6px;letter-spacing:-.05em}.brand img{width:37px}
- .rbtn{width:36px;height:36px}.motionButton{width:26px}.rbtn svg{width:19px}.right{gap:8px}
+
  nav{position:fixed;inset:auto 0 0;z-index:22;background:#fffbf1;border-top:2px solid var(--ink);padding:7px 3px calc(8px + env(safe-area-inset-bottom));justify-content:space-evenly;gap:0;height:calc(var(--nav) + env(safe-area-inset-bottom))}
  nav button{flex-flow:column;font-size:clamp(.75rem,3.28vw,.93rem);border:none;gap:4px;padding:6px 2px;flex:1;border-radius:14px;line-height:1.2;letter-spacing:-.035em;max-width:112px}
  nav button.active{border:0;box-shadow:none}
@@ -187,7 +183,7 @@ dialog#panel .tag{border:1.5px solid;rotate:-2deg}
  .sidequests{gap:10px}.questBtn{font-size:.8rem;padding:14px 8px;gap:8px}.questBtn b{font-size:1.23rem}.questBtn svg{width:25px}
 }
 @media(max-width:380px){
- .brand{font-size:1.27rem}.brand img{width:34px}.head{width:94%}.rbtn{width:32px;height:32px}.motionButton{width:23px}.right{gap:7px}
+ .brand{font-size:1.27rem}.brand img{width:34px}.head{width:94%}
  .pickers .mood{font-size:.715rem}.pickers .mood span{padding-inline:2px}
  .arc-actions .playBtn{padding:8px 15px;font-size:1.17rem}.helpBtn{font-size:.87rem}.arc-actions{gap:14px}.ask{font-size:1.25rem}
  nav button{font-size:.7rem}
@@ -196,7 +192,7 @@ dialog#panel .tag{border:1.5px solid;rotate:-2deg}
  :root{--head:53px;--nav:62px}
  .arc-title{margin-top:11px;margin-bottom:2px}.rig{width:min(86vw,38.4svh);min-width:243px}.pickers{margin:6px 0 11px}.arc-actions{margin-bottom:16px}
 }
-.still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 @media(min-width:861px){
@@ -235,3 +231,19 @@ dialog#panel .tag{border:1.5px solid;rotate:-2deg}
 @media(max-width:860px){.pickers .mood:hover svg,.pickers .mood[aria-pressed=true] svg{scale:1.06;translate:0 -1px}.pickers{margin-top:14px}.pickers .mood:hover svg{transform:none}.mood[aria-pressed=true] .buddy{animation:none}.card-tools .textbtn{font-size:.79rem;gap:4px}.topline .buddy{width:32px}.topline{gap:5px}.topline .tag{font-size:.8rem}.sidequests{margin:21px 0 18px}}
 @media(max-width:356px){.card-tools .textbtn{font-size:.76rem}.card-tools{gap:5px}.card-tools .icon{display:none}.topline .buddy{display:none}}
 @media(prefers-reduced-motion:reduce){.arc-home *,.giftJump{animation:none!important}}
+
+/* Emotion / Claw Machine lockup: the second line is the wide one */
+nav button i{font-style:normal}
+@media(min-width:861px){
+ .arc-title{font-size:clamp(3.9rem,min(6.15vw,11.4vh),6rem)}
+ .arc-title span:first-child{font-size:1.24em;margin-left:.05em}
+ .arc-title span:nth-child(2){margin:.02em 0 0 .3em;font-size:1.06em}
+ .arc-title .popLines{left:66%;top:-6%;width:11%}
+ .arc-title .flare{left:-6%;top:56%;width:8.5%}
+}
+@media(max-width:1130px) and (min-width:861px){.arc-title{font-size:min(6vw,10.6vh)}}
+@media(max-width:860px){
+ nav button i{display:none}
+ .arc-title{font-size:clamp(1.7rem,min(8.9vw,5.7svh),3.7rem)}
+ .arc-title .popLines,.arc-title .flare{display:none}
+}
