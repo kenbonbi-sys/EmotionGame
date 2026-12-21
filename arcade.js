@@ -28,9 +28,10 @@ function environment(){
  </div>`
 }
 function navArcade(){
+ const newGift=gifts().length>(db.deskSeen??1);
  return `<div class="wrap head">
- ${btn('home','<img alt="" width="50" height="48" src="assets/logo.svg">Getting Closer','brand')}
- <nav aria-label="Điều hướng">${[['home','<span>Claw<i> Machine</i></span>','cab'],['role','Roleplay','game'],['desk','Góc bàn','desk'],['deck','Bộ thẻ','deck'],['journal','Hành trình','journal']].map(([a,n,i])=>btn(a,ic(i,20)+n,page===a?'active':'',page===a?'aria-current="page"':'')).join('')}</nav></div>`
+ ${btn('home','<img alt="" width="50" height="48" src="assets/logo.svg">Getting Closer','brand')}<div class="hud">${streakPill()}</div>
+ <nav aria-label="Điều hướng">${[['home','<span>Claw<i> Machine</i></span>','cab'],['role','Roleplay','game'],['desk','Góc bàn','desk'],['deck','Bộ thẻ','deck'],['journal','Hành trình','journal']].map(([a,n,i])=>btn(a,ic(i,20)+n+(a==='desk'&&newGift?'<em class="navdot"></em>':''),page===a?'active':'',(page===a?'aria-current="page" ':'')+(a==='desk'&&newGift?'aria-label="Góc bàn, có người bạn mới"':''))).join('')}</nav>${btn('help',ic('help',22),'iconbtn helpTop','aria-label="Cách chơi" title="Cách chơi"')}</div>`
 }
 function stageHome(){
  const t=current(),done=t.pick!==null&&t.logs[t.pick],c=cardById(t.pick);
@@ -41,19 +42,24 @@ function stageHome(){
  <svg class="popLines" viewBox="0 0 85 89" stroke="${INK}" stroke-linecap="round" stroke-width="9" fill="none"><path d="M8 44 20 9M32 56 67 25M44 79 77 74"/></svg>
  <svg class="flare" aria-hidden="true" viewBox="0 0 72 92" stroke="${INK}">${sparkShape(41,31,1.26,'#ffec74')}${sparkShape(17,68,.64)}</svg>
  </h1>
- <div class="ask">${done?'Đã nhận dấu hôm nay!':'Hôm nay bạn thấy thế nào?'}</div>
+ <div class="ask">${done?'Tuần này đã có dấu!':'Hôm nay bạn thấy thế nào?'}</div>
  <div class="pickers" role="group" aria-label="Chọn cảm xúc">${moods.map((m,i)=>btn('mood:'+i,mascot(i,'main'+i)+'<span>'+m+'</span>','mood choose'+i,'aria-pressed="'+(i===t.mood)+'"')).join('')}</div>
- <div class="arc-actions">${btn('catch',ic('game',29)+'<span>'+(done?'Gắp thêm thẻ':t.pick===null?'Gắp thẻ ngay':'Tiếp tục thẻ')+'</span>','playBtn')}${done?btn('draw',ic('check',18)+'Xem lại thẻ','textbtn helpBtn'):btn('help',ic('help',21)+'Cách chơi','textbtn helpBtn')}</div>
+ <div class="arc-actions">${btn('catch',ic('game',29)+'<span>'+playLabel()+'</span>','playBtn')}${done?btn('draw',ic('check',18)+'Xem lại thẻ','textbtn helpBtn'):btn('help',ic('help',21)+'Cách chơi','textbtn helpBtn')}</div>
  </div>
  <div class="machine">${cabinet()}<div id="say" role="status" aria-live="polite"></div></div></div>
- <div class="arc-bottom">${btn('journal',ic('fire',21)+'<b>'+streak(db,today)+'</b> ngày','arc-pill','aria-label="Chuỗi '+streak(db,today)+' ngày"')}${btn('deck',ic('deck',20)+'<b>'+collected(db).size+'</b>/29 thẻ','arc-pill')} </div>
+ <div class="arc-bottom">${streakPill()}${btn('deck',ic('deck',20)+'<span><b>'+collected(db).size+'</b>/'+cards.length+' thẻ</span>','arc-pill')}</div>
  </section>`
 }
-function stats(){return {cards:collected(db).size,days:historyOf(db).length,stories:(db.stories||[]).length}}
+function streakPill(){
+ const s=streak(db,today),cold=!weeksOf(db).includes(weekKey(today)),due=cold?'Tuần này chưa có dấu'+(s?', còn '+daysLeft(today)+' ngày':''):'Tuần này đã có dấu';
+ return btn('journal',ic('fire',21)+'<span><b>'+s+'</b>'+streakText(s).slice(String(s).length)+'</span>','arc-pill'+(cold?' cold':''),'aria-label="Chuỗi '+streakText(s)+', '+due.toLowerCase()+'" title="'+due+'"')
+}
+function playLabel(){const t=current();return t.pick===null?'Gắp thẻ ngay':t.logs[t.pick]?'Gắp thêm thẻ':'Mở thẻ đã gắp'}
+function stats(){return {cards:collected(db).size,weeks:weeksOf(db).length,stories:(db.stories||[]).length}}
 function gifts(){return window.GiftDesk?.unlocked(stats())||[]}
 function hub(){
  let x=stats();
- return `<div class="sidequests">${btn('role',ic('game',30)+'<span><b>Roleplay</b>'+x.stories+'/6 câu chuyện</span>','questBtn')}${btn('desk',ic('desk',30)+'<span><b>Góc bàn</b>'+gifts().length+'/8 món đồ</span>','questBtn')}</div>`
+ return `<div class="sidequests">${btn('role',ic('game',30)+'<span><b>Roleplay</b>'+x.stories+'/'+SceneGame.list.length+' tình huống</span>','questBtn')}${btn('desk',ic('desk',30)+'<span><b>Góc bàn</b>'+gifts().length+'/'+GiftDesk.size+' người bạn</span>','questBtn')}</div>`
 }
 const less=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let speechTimeout;
@@ -90,7 +96,7 @@ function selectMood(i){
  if(t.pick!==null&&t.mood!==i&&!t.logs[t.pick])t.pick=null;
  t.mood=i;persist();setWeather(i);
  document.querySelectorAll('.mood').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- q('.playBtn span').textContent=t.pick===null?'Gắp thẻ ngay':t.logs[t.pick]?'Gắp thêm thẻ':'Tiếp tục thẻ';
+ q('.playBtn span').textContent=playLabel();
  const x=i==null?318:targetX[i];
  let before=+q('#clawRack').dataset.x||318;
  q('.rig').classList.toggle('aiming',i!==null);
@@ -98,9 +104,9 @@ function selectMood(i){
  document.querySelectorAll('.liveToy').forEach((o,j)=>o.classList.toggle('lit',j===i));
  travelAim(before,x);
  if(i!==null){
-  speech(['Vui lây rồi nè!','Thở ra thật chậm…','Tạm ổn cũng ổn mà!','Tớ ngồi đây với bạn.','Mình nghỉ một nhịp nhé.'][i]);
+  speech(['Vui lây rồi nè!','Thở ra thật chậm…','Tạm ổn cũng ổn mà!','Mình ngồi đây với bạn.','Mình nghỉ một nhịp nhé.'][i]);
   if(!less())q('#toy'+i).animate([{translate:'0 0'},{translate:'0 -18px',offset:.47},{translate:'0 0'}],{duration:500,easing:'ease-out'});
- }else speech('Để tớ chọn ngẫu nhiên nhé!');
+ }else speech('Để mình chọn ngẫu nhiên nhé!');
 }
 function shiftMood(delta){selectMood(((current().mood??(delta>0?-1:0))+delta+5)%5)}
 function cranePose(x,y=226,angle=7){
@@ -139,7 +145,7 @@ function cancelCatch(){
  cancelAnimationFrame(aimFrame);
  if(!running)return;
  const {frame,rig}=running;cancelAnimationFrame(frame);running=null;
- if(rig?.isConnected){rig.replaceWith(document.createRange().createContextualFragment(cabinet()));setupArc();q('.playBtn span').textContent='Gắp thẻ ngay'}
+ if(rig?.isConnected){rig.replaceWith(document.createRange().createContextualFragment(cabinet()));setupArc();q('.playBtn span').textContent=playLabel()}
 }
 function catchIt(again=false){
  if(running){running.finish();return}
@@ -183,10 +189,10 @@ function catchIt(again=false){
 let resting=null;
 function rest(){
  const mood=current().mood??1;
- show(`<h2 id="ptitle">Nghỉ một nhịp</h2><p>Thả lỏng vai và thở theo nhịp bạn thấy dễ chịu.</p>
+ show(`<h2 id="ptitle">Nghỉ 30 giây</h2><p>Thả lỏng vai. Hít vào 4 giây, thở ra 6 giây.</p>
  <div class="quiet-orbit">${mascot(mood,'rest')}</div><h3 id="cue" aria-live="polite">Hít vào nhẹ nhàng</h3>
  <div class="restMeter"><i></i></div><span id="seconds">30 giây</span>
- <div class="actions">${btn('resumeRest','Tạm dừng','secondary')}${btn('back','Về bài tập','primary')}</div>`,'center quiet');
+ <div class="actions">${btn('resumeRest','Tạm dừng','secondary')}${btn('back','Về thẻ','primary')}</div>`,'center quiet');
  let token=resting={start:performance.now(),paused:0,spent:0,finished:false};
  const cue=q('#cue'),dot=q('.quiet-orbit'),remain=q('#seconds'),meter=q('.restMeter i');
  function update(t){

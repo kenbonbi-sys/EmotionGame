@@ -3,31 +3,31 @@
   const friends = [
     ['Mầm Mơ','cards',0,'#bde899',[
       'Mình vừa mọc thêm một chiếc lá! Bạn thử vươn vai cùng mình nhé.',
-      'Lá bên trái hay lá bên phải xinh hơn? À, mình thích cả hai. Hôm nay bạn có thể thấy hai điều cùng lúc.',
+      'Lá bên trái hay lá bên phải xinh hơn? À, mình thích cả hai. Bạn cũng có thể cùng lúc cảm thấy hai điều trái ngược.',
       'Bạn có ghé qua là mình vui rồi. Mình cứ lớn theo nhịp riêng thôi.']],
     ['Cốc Bông','cards',1,'#ffa5aa',[
       'Mình giữ ấm chỗ này cho bạn rồi. Uống một ngụm nước, rồi hẵng trả lời tin nhắn nhé.',
-      'Bạn có thể rót đầy mình, còn bạn thì sao? Có điều gì bạn cần lúc này?']],
+      'Hết nước thì bạn rót thêm cho mình. Còn bạn, lúc này bạn đang cần gì?']],
     ['Đài Tí Tách','stories',1,'#f4b6db',[
-      'A lô, bắt được sóng rồi! Thử nghe hết câu chuyện của một người trước khi nghĩ xem mình sẽ nói gì.',
+      'A lô, bắt được sóng rồi! Thử nghe hết câu chuyện của một người trước khi nghĩ xem bạn sẽ nói gì.',
       'Có những lúc mình thích cả khoảng lặng giữa hai bài hát. Bạn muốn im lặng bên ai một lát?']],
-    ['Mèo Mướp','days',2,'#ffce78',[
-      'Meo! Bạn đã quay lại. Nếu thấy mỏi mắt, thử nhìn ra xa một chút với mình nhé.',
+    ['Mèo Mướp','weeks',2,'#ffce78',[
+      'Meo! Bạn quay lại rồi. Nếu thấy mỏi mắt, thử nhìn ra xa một chút với mình nhé.',
       'Lúc mình cuộn tròn, có khi mình chỉ muốn yên tĩnh. Cảm ơn bạn đã hỏi trước khi ôm.']],
     ['Kim Tí Hon','cards',3,'#a5dffd',[
       'Tích tắc! Bạn có thể xin thêm một phút để nghĩ. Mình canh giờ cho bạn bằng cả hai tay.',
       'Đôi khi câu trả lời hay nhất của mình là “Mình sẽ trả lời bạn sau giờ trưa nhé”.']],
     ['Đèn Đốm','stories',2,'#ffe591',[
-      'Tách! Thử soi một góc khác của câu chuyện. Còn điều gì bạn muốn hỏi người ấy?',
+      'Tách! Thử nhìn câu chuyện từ phía đồng nghiệp. Bạn còn muốn hỏi họ điều gì?',
       'Mình chỉ chiếu sáng được một góc bàn thôi. Hôm nay bạn muốn tập trung vào điều gì?']],
-    ['Sổ Líu Lo','days',5,'#d6c4ff',[
-      'Năm ngày ghé chơi, mình đã có một chương nhỏ. Bạn muốn đặt tên cho chương này là gì?',
-      'Chừa một dòng trống cho mai nhé. Bạn có thể viết tiếp câu chuyện của mình bất cứ lúc nào.']],
+    ['Sổ Líu Lo','weeks',5,'#d6c4ff',[
+      'Năm tuần ghé chơi, mình đã có một chương nhỏ. Bạn muốn đặt tên cho chương này là gì?',
+      'Chừa một dòng trống cho tuần sau nhé. Bạn có thể viết tiếp câu chuyện của mình bất cứ lúc nào.']],
     ['Máy Mây','cards',8,'#99e6d4',[
-      'Ting! Tám thẻ đã nằm gọn trong bộ nhớ. Bạn muốn mang bài nào vào cuộc họp kế tiếp?',
+      'Ting! Tám thẻ đã nằm gọn trong bộ nhớ. Bạn muốn mang thẻ nào vào cuộc họp kế tiếp?',
       'Mình vừa tắt bớt vài cửa sổ. Bạn muốn gác việc gì lại để có thêm một chút khoảng trống?']]
   ];
-  const units = {cards:'thẻ',stories:'tình huống',days:'ngày'};
+  const units = {cards:'thẻ',stories:'tình huống',weeks:'tuần'};
   const counts = (v={}) => Object.fromEntries(Object.keys(units).map(k => [k,Math.max(0,Math.trunc(Number(v[k]))||0)]));
   function unlocked(input){
     const n=counts(input);
@@ -111,33 +111,35 @@
     <path d="M24 149H151L165 171Q166 178 159 178H15Q8 178 10 171Z" fill="#d1ffdb"/>
     <path class="gd-keys" d="M30 157h119m-125 10h126" stroke-width="5" stroke-dasharray="5 10"/>`
   ];
-  // Markup and behaviour of the desk page. The 3D room lives in desk3d.js; without WebGL the same buttons show flat drawings.
   function page(input){
     const n=counts(input),names=unlocked(n);
     return `<section class="gd-desk" aria-labelledby="gd-title">
       <div class="gd-world">
-        ${friends.map(([name],i)=>{const on=names.includes(name);return `<button type="button" class="gd-toy ${on?'gd-awake':'gd-sleep'}" data-gd="${i}" aria-label="${name}${on?'':', đang khóa, xem cách mở'}" aria-pressed="false"><span class="gd-drawing">${svg(art[i])}</span>${on?'':'<span class="gd-lock">'+mark+'</span>'}</button>`}).join('')}
+        ${friends.map(([name],i)=>{const on=names.includes(name);return `<button type="button" class="gd-toy ${on?'gd-awake':'gd-sleep'}" data-gd="${i}" aria-label="${name}${on?'':', đang ngủ, xem cách đánh thức'}" aria-pressed="false"><span class="gd-drawing">${svg(art[i])}</span>${on?'':'<span class="gd-lock">'+mark+'</span>'}</button>`}).join('')}
       </div>
-      <div class="gd-head"><h1 id="gd-title">Góc bàn</h1><span class="gd-total" aria-label="Đã mở ${names.length} trong 8 người bạn">${svg(star,'-16 -16 32 32')}${names.length}/8</span></div>
-      <button type="button" class="gd-toggle" aria-label="Bật cảnh đêm" aria-pressed="false">${moon}</button>
+      <div class="gd-loading" role="status"><span class="gd-dots" aria-hidden="true"><i></i><i></i><i></i></span>Đang bày biện góc bàn…</div>
+      <div class="gd-head"><h1 id="gd-title">Góc bàn</h1><span class="gd-total" aria-label="${names.length} trong ${friends.length} người bạn đã thức dậy">${svg(star,'-16 -16 32 32')}${names.length}/${friends.length}</span></div>
+      <button type="button" class="gd-toggle" aria-label="Cảnh đêm" title="Cảnh đêm" aria-pressed="false">${moon}</button>
       <div class="gd-foot"><div class="gd-face"></div><div class="gd-message" role="status" aria-live="polite"></div><button type="button" class="gd-action"></button></div>
     </section>`;
   }
-  let stage=null,visit=0;
-  function setup(root,input,{onPractice,onStory,still}){
+  let stage=null,visit=0,load=null;
+  const warm=()=>load??=import('./desk3d.js').catch(err=>{load=null;throw err});
+  function setup(root,input,{onPractice,onStory,onClaw,still,focus,weekDone}){
     const n=counts(input),names=unlocked(n),by=s=>root.querySelector(s),mine=++visit;
     const toys=[...root.querySelectorAll('.gd-toy')],clicks=friends.map(()=>0),world=by('.gd-world');
-    function say(i,initial=false){
+    function say(i,initial=false,gift=false){
       const [name,k,goal,color,messages]=friends[i],ok=n[k]>=goal,left=goal-n[k];
       let title=name,line,label='';
       if(initial){
-        title=names.length===8?'Đông đủ cả rồi!':'Chào bạn, mình là Mầm Mơ!';
-        line=names.length===8?'Chạm vào từng người bạn để nghe hôm nay cả bàn muốn kể gì nhé.':'Chạm vào mình để trò chuyện. Bạn nào còn xám là đang ngủ, chạm vào để biết cách đánh thức.';
-      }else if(ok)line=messages[clicks[i]++%messages.length];
+        title=names.length===friends.length?'Đông đủ cả rồi!':'Chào bạn, mình là Mầm Mơ!';
+        line=names.length===friends.length?'Chạm vào từng người bạn để nghe hôm nay cả bàn muốn kể gì nhé.':'Chạm vào mình để trò chuyện. Người bạn nào còn xám là đang ngủ, chạm vào để biết cách đánh thức.';
+      }else if(gift){title=name+' vừa thức dậy!';line=messages[clicks[i]++%messages.length]}
+      else if(ok)line=messages[clicks[i]++%messages.length];
       else{
         title=name+' · '+n[k]+'/'+goal+' '+units[k];
-        line=k==='days'?'Thực hành thêm '+left+' ngày bất kỳ để gặp mình. Mỗi ngày được tính một lần.':k==='cards'?'Thử thêm '+left+' thẻ khác nhau để đưa mình về bàn nhé.':'Chơi xong thêm '+left+' tình huống mới để mình về chung bàn với bạn.';
-        label=k==='stories'?'Chơi Roleplay':'Mở bộ thẻ';
+        line=k==='weeks'?(weekDone?'Tuần này đã được tính rồi. Thêm '+left+' tuần nữa là mình thức dậy, hẹn bạn tuần sau nhé.':'Thực hành thêm '+left+' tuần nữa để đánh thức mình. Tuần nào có ít nhất một thẻ thì được tính.'):k==='cards'?'Thực hành thêm '+left+' thẻ khác nhau để đánh thức mình nhé.':'Chơi xong thêm '+left+' tình huống mới để đánh thức mình nhé.';
+        label=k==='weeks'&&weekDone?'':{stories:'Chơi Roleplay',weeks:'Gắp thẻ',cards:'Mở bộ thẻ'}[k];
       }
       if(!initial){
         toys.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));stage?.tap(i);
@@ -146,24 +148,41 @@
       const badge=by('.gd-face'),action=by('.gd-action');
       badge.style.backgroundColor=ok?color:'#dcdbe2';badge.classList.toggle('gd-asleep',!ok);badge.innerHTML=svg(art[i]);
       by('.gd-message').innerHTML=`<h2>${title}</h2><p>${line}</p>`;
-      action.hidden=!label;action.textContent=label;action.onclick=k==='stories'?onStory:onPractice;
+      action.hidden=!label;action.textContent=label;action.onclick={stories:onStory,weeks:onClaw,cards:onPractice}[k];
     }
     toys.forEach((b,i)=>b.onclick=()=>say(i));
     by('.gd-toggle').onclick=e=>{
       const b=e.currentTarget,dark=root.classList.toggle('gd-night');
-      b.setAttribute('aria-pressed',dark);b.setAttribute('aria-label',dark?'Bật cảnh ngày':'Bật cảnh đêm');b.innerHTML=dark?sun:moon;stage?.night(dark);
+      b.setAttribute('aria-pressed',dark);b.innerHTML=dark?sun:moon;stage?.night(dark);
     };
-    say(0,true);
-    import('./desk3d.js').then(({mountDesk})=>{
+    const gift=friends.findIndex(([name])=>name===focus&&names.includes(name));
+    if(gift<0)say(0,true);else say(gift,false,true);
+    let celebrated=false;
+    const cheer=()=>{if(gift>=0&&!still&&!celebrated){celebrated=true;confetti(root,.5,.55,46)}};
+    const slow=setTimeout(()=>{if(mine===visit&&!stage){root.classList.add('gd-flat');cheer()}},8000);
+    const near=(x,y)=>{let i=stage.pick(x,y),area=Infinity;if(i<0)toys.forEach((b,j)=>{const r=b.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom&&r.width*r.height<area){area=r.width*r.height;i=j}});return i};
+    warm().then(({mountDesk})=>{
+      clearTimeout(slow);
       if(mine!==visit||!root.isConnected)return;
       stage=mountDesk(world,{still,awake:friends.map(f=>names.includes(f[0])),
         onFrame:areas=>areas.forEach(([x,y,w,h,z],i)=>{toys[i].style.cssText=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${z}`})});
-      root.classList.add('gd-3d');
+      root.classList.remove('gd-flat');root.classList.add('gd-3d');
+      world.addEventListener('click',e=>{if(e.target.closest('.gd-toy'))return;const i=near(e.clientX,e.clientY);if(i>=0)toys[i].click()});
+      let hover=0;
+      world.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||hover)return;hover=requestAnimationFrame(()=>{hover=0;world.style.cursor=stage&&near(e.clientX,e.clientY)>=0?'pointer':''})});
       if(root.classList.contains('gd-night'))stage.night(true);
-    }).catch(err=>{console.warn('Góc bàn 3D chưa chạy được, dùng bản phẳng.',err)});
+      if(gift>=0){stage.tap(gift);cheer()}
+    }).catch(err=>{clearTimeout(slow);console.warn('Góc bàn 3D chưa chạy được, dùng bản phẳng.',err);if(mine!==visit)return;root.classList.add('gd-flat');cheer()});
   }
   function leave(){visit++;stage?.leave();stage=null}
-  window.GiftDesk=Object.freeze({page,setup,leave,unlocked});
+  window.GiftDesk=Object.freeze({page,setup,leave,unlocked,warm,size:friends.length});
 })();
 function deskPage(){return GiftDesk.page(stats())}
-function setupDesk(){GiftDesk.leave();if(page==='desk')GiftDesk.setup(q('.gd-desk'),stats(),{still:less(),onPractice:()=>go('deck'),onStory:()=>go('role')})}
+let deskFocus=null;
+function openGift(name){deskFocus=name;go('desk')}
+function setupDesk(){
+ GiftDesk.leave();
+ if(page==='desk'){GiftDesk.setup(q('.gd-desk'),stats(),{still:less(),focus:deskFocus,weekDone:weeksOf(db).includes(weekKey(today)),onPractice:()=>go('deck'),onStory:()=>go('role'),onClaw:()=>go('home')});seeGifts()}
+ deskFocus=null
+}
+function seeGifts(){const n=gifts().length;if(n!==db.deskSeen){db.deskSeen=n;persist();q('#top').innerHTML=navArcade()}}

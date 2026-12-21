@@ -1,13 +1,9 @@
-/* Roleplay — independently authored office stories. No messages leave this page. */
 (() => {
   'use strict';
-
-  // Each first choice has its own exchange and two possible endings.
-  // An ending contains the player's line, the consequence and the other person's perspective.
   const stories = [
     {
       id:'ok',title:'Một chữ “Ừ”',name:'An',time:'09:12',color:'#ffb0cd',wall:'#bcb4f7',paper:'#f9f0ff',shirt:'#ffdf64',
-      context:'Bạn vừa gửi bản thiết kế mất cả tuần để làm. An thường nhắn rất dài. Lần này chỉ có…',
+      context:'Bạn vừa gửi bản thiết kế mất cả tuần để làm. An thường nhắn rất dài. Lần này chỉ có một chữ.',
       line:'Ừ.',
       choices:[
         ['Bản này có gì chưa ổn hả An?',
@@ -21,7 +17,7 @@
           ['An cứ đi cho an toàn, tới nơi nhắn mình nha.','Đến văn phòng, An gửi một đoạn ghi âm khen phần mở đầu.','Mình nhắn một chữ vì sợ bạn đợi. Hóa ra chữ ấy lại làm bạn băn khoăn.']
         ]]
       ],
-      takeaway:'Lần tới khi một tin nhắn làm bạn chột dạ, thử phân biệt câu mình đọc được với giọng điệu mình tự nghe thấy.'
+      takeaway:'Người nhắn cụt chưa chắc đang giận. Hỏi lại một câu trước khi đoán giọng điệu.'
     },
     {
       id:'mic',title:'Chiếc mic im lặng',name:'Minh',time:'10:35',color:'#ffdd56',wall:'#9fdbc7',paper:'#e6f9ee',shirt:'#c9a4ff',
@@ -30,16 +26,16 @@
       choices:[
         ['Minh góp ý trong khung chat cũng được nhé.',
          'Mình đang gõ, có một chỗ mình chưa chắc.',[
-          ['Mọi người chờ một phút để cùng đọc nhé.','Minh gửi ảnh hai mốc giao hàng bị trùng. Cả nhóm chỉnh lịch.','Mình cần nhìn hai bảng cùng lúc. Viết ra giúp mình giải thích rõ hơn bật mic ngay.'],
+          ['Mọi người chờ một phút để cùng đọc nhé.','Minh gửi ảnh hai mốc giao hàng bị trùng. Cả nhóm chỉnh lịch.','Mình cần nhìn hai bảng cùng lúc. Viết ra giúp mình giải thích rõ hơn là bật mic ngay.'],
           ['Mình ghi là lịch tạm. Minh kiểm tra sau buổi họp nhé?','Minh nhận kiểm tra và báo lại sau mười phút.','Mình hơi ngại làm cả nhóm chờ. Có một khoảng riêng để đối chiếu, mình yên tâm hơn.']
         ]],
         ['Mình nhắn riêng nhé. Minh có muốn thêm thời gian không?',
          'Cảm ơn. Chỗ mình hơi ồn, mình ngại bật mic.',[
-          ['Minh nhắn ý chính, mình đọc hộ nếu bạn muốn.','Minh đồng ý và gửi hai ý ngắn. Bạn đọc rồi hỏi Minh xem đã đủ chưa.','Chỗ mình đang sửa nhà. Mình muốn góp ý mà không phải giải thích tiếng khoan với cả phòng.'],
+          ['Minh nhắn ý chính, mình đọc hộ nếu Minh muốn.','Minh đồng ý và gửi hai ý ngắn. Bạn đọc rồi hỏi Minh xem đã đủ chưa.','Chỗ mình đang sửa nhà. Mình muốn góp ý mà không phải giải thích tiếng khoan với cả phòng.'],
           ['Mình gửi biên bản để Minh bổ sung bằng chữ nhé?','Minh đánh dấu ngay hai chỗ cần xác nhận trong biên bản.','Mình thích có thời gian đọc lại. Trong cuộc họp, mình vừa nghe vừa lo mic lọt tiếng ồn.']
         ]]
       ],
-      takeaway:'Trước khi chốt một cuộc họp, thử dành một phút để mọi người góp ý bằng lời hoặc bằng chữ.'
+      takeaway:'Trước khi chốt cuộc họp, chừa một phút cho ai muốn góp ý bằng lời hoặc bằng chữ.'
     },
     {
       id:'late',title:'17 giờ 58',name:'Vy',time:'17:58',color:'#a6e49b',wall:'#ffbb91',paper:'#fff1dc',shirt:'#628be5',
@@ -54,10 +50,10 @@
         ['Mình có hẹn rồi. Báo cáo cần gửi lúc mấy giờ?',
          'Trước 10 giờ sáng mai. Mình sợ sáng mai không kịp.',[
           ['8 giờ 30 mai mình dành 15 phút cùng xem nhé?','Vy gửi lịch hẹn và đánh dấu sẵn phần cần bạn xem.','Mình sợ mai không ai rảnh. Có giờ cụ thể, mình không cần canh tin nhắn cả tối nữa.'],
-          ['Vy muốn mình chỉ chỗ mở bản mẫu đã đối chiếu không?','Vy xin đường dẫn và tự so hai bản trước khi về.','Mình không biết nhóm có bản mẫu. Mình cứ nghĩ chỉ bạn mới kiểm tra được phần này.']
+          ['Nhóm có sẵn bản mẫu đã đối chiếu. Vy muốn mình chỉ chỗ không?','Vy xin đường dẫn và tự so hai bản trước khi về.','Mình không biết nhóm có bản mẫu. Mình cứ nghĩ chỉ bạn mới kiểm tra được phần này.']
         ]]
       ],
-      takeaway:'Khi ai đó nhờ gấp, thử nói rõ mình còn bao nhiêu thời gian và hỏi phần nào cần hỗ trợ nhất.'
+      takeaway:'Bị nhờ gấp thì nói luôn mình còn bao nhiêu phút, rồi hỏi phần nào cần nhất.'
     },
     {
       id:'credit',title:'Ai làm biểu đồ?',name:'Lâm',time:'11:20',color:'#b3d9ff',wall:'#fabae1',paper:'#fff0f5',shirt:'#eb6d4b',
@@ -66,34 +62,34 @@
       choices:[
         ['Ừ! Mình muốn nhắc phần Lâm làm ngay trong cuộc họp.',
          'Khoan, mình hơi ngại bị gọi bất ngờ.',[
-          ['Mình ghi tên hai đứa ở cuối slide, được không?','Lâm thêm một dòng mô tả phần việc của mỗi người.','Mình muốn khách biết ai làm phần nào để hỏi đúng người. Mình không thích đứng lên nhận lời khen.'],
+          ['Mình ghi tên hai đứa ở cuối slide, được không?','Lâm thêm một dòng mô tả phần việc của mỗi người.','Mình muốn mọi người biết ai làm phần nào để hỏi đúng người. Mình không thích đứng lên nhận lời khen.'],
           ['Lâm muốn mình nói thế nào cho thoải mái?','Lâm nhờ bạn gửi lời cảm ơn trong nhóm sau buổi họp.','Mình thích được ghi nhận, nhưng nghe tên giữa cuộc họp làm mình sợ bị mời thuyết trình ngay.']
         ]],
-        ['Lâm muốn kể cho nhóm cách bạn vẽ nó không?',
+        ['Lâm có muốn kể cho nhóm cách vẽ biểu đồ này không?',
          'Mình thích đấy. Nhưng còn hai phút thôi.',[
           ['Bạn nói một ý, mình giữ giờ cho nhé?','Lâm trình bày cách chọn màu. Một đồng nghiệp xin dùng lại bảng màu ấy.','Mình đã chuẩn bị phần này. Có bạn để ý thời gian, mình đủ tự tin mở lời.'],
           ['Hay mình dành hẳn một mục cho bạn ở buổi sau?','Lâm đăng ký năm phút chia sẻ kèm bản minh họa.','Hai phút thì mình dễ nói vội. Mình muốn chỉ từng bước để mọi người cũng làm được.']
         ]]
       ],
-      takeaway:'Khi ghi nhận công sức của ai đó, thử hỏi họ muốn được nhắc đến theo cách nào.'
+      takeaway:'Muốn ghi nhận ai, hỏi trước họ thích được nhắc tên theo cách nào.'
     },
     {
       id:'fix',title:'Sửa cho hay hơn',name:'Thư',time:'14:25',color:'#ff9f7f',wall:'#b5d4fa',paper:'#eaf4ff',shirt:'#ffdf64',
       context:'Bạn đã viết lại lời giới thiệu ba lần. Thư vừa để lại một bình luận mới trên tài liệu.',
       line:'Đoạn này sửa cho hay hơn được không?',
       choices:[
-        ['Thư chỉ mình câu nào khiến bạn khựng lại nhé?',
-         'Ngay câu đầu. Đọc xong mình vẫn chưa biết ai sẽ dùng nó.',[
-          ['Nếu mở bằng một tình huống của khách thì sao?','Thư kể chuyện vị khách đầu tiên. Hai bạn có một câu mở đầu mới.','Lúc đọc mình cứ nhớ tới khách hàng hôm qua. Giá mà mình kể ví dụ ấy từ đầu.'],
+        ['Thư chỉ mình câu nào khiến Thư khựng lại nhé?',
+         'Ngay câu đầu. Đọc xong mình vẫn chưa biết đoạn này viết cho ai.',[
+          ['Nếu mở bằng một tình huống của khách thì sao?','Thư kể chuyện vị khách hôm qua. Hai bạn có một câu mở đầu mới.','Lúc đọc mình cứ nhớ tới khách hàng hôm qua. Giá mà mình kể ví dụ ấy từ đầu.'],
           ['Mình đưa tên nhóm người dùng lên đầu rồi gửi lại nhé.','Thư đồng ý giữ nguyên phần còn lại và chờ một câu thay thế.','Mình chỉ thấy thiếu người đọc cụ thể. Mình không ngờ câu góp ý lại khiến bạn định viết lại cả đoạn.']
         ]],
         ['Mình đang hơi bí. “Hay hơn” là ngắn hơn hay gần gũi hơn?',
          'Gần gũi hơn ấy. Bản này nghe giống thông báo quá.',[
-          ['Thư đọc thử bằng giọng bạn nói với khách được không?','Thư đọc thành tiếng, bật cười rồi đổi vài từ trang trọng.','Mãi đến khi đọc lên mình mới nghe ra chỗ gượng. Trước đó mình chỉ thấy vướng vướng.'],
+          ['Thư thử đọc to đoạn này như đang nói với khách được không?','Thư đọc thành tiếng, bật cười rồi đổi vài từ trang trọng.','Mãi đến khi đọc lên mình mới nghe ra chỗ gượng. Trước đó mình chỉ thấy vướng vướng.'],
           ['Mình thử hai giọng văn, bạn chọn cùng mình nhé?','Hai bạn so hai phiên bản và chọn câu gần với lời nói hằng ngày.','Mình khó gọi tên giọng văn mình muốn. Được so hai câu cụ thể thì mình chọn dễ hơn.']
         ]]
       ],
-      takeaway:'Khi nhận một góp ý mơ hồ, thử xin một ví dụ cụ thể trước khi sửa cả phần việc.'
+      takeaway:'Góp ý nghe mơ hồ thì xin một ví dụ cụ thể trước khi sửa lại cả đoạn.'
     },
     {
       id:'lunch',title:'Chiếc ghế trống',name:'Nhi',time:'12:03',color:'#c9affc',wall:'#ffdb6e',paper:'#fff8dc',shirt:'#92dfbf',
@@ -105,13 +101,13 @@
           ['Mình để bánh ở bàn rồi nhắn Nhi nhé.','Nhi gửi lời cảm ơn và một hình vẽ chiếc bánh mì đội mũ.','Cả sáng mình gọi điện liên tục. Giờ mình muốn có mười phút không phải nói chuyện.'],
           ['Quán có bàn ngoài sân vắng lắm. Nhi muốn ngồi riêng ở đó không?','Nhi xin địa chỉ quán và tự đi sau nhóm vài phút.','Mình nhớ khoảng sân yên tĩnh hôm trước. Có một chỗ ngồi riêng mà vẫn ra ngoài được thì thích quá.']
         ]],
-        ['Ừ nhé. Mai Nhi muốn mình rủ tiếp hay để bạn chủ động?',
+        ['Ừ nhé. Mai Nhi muốn mình rủ tiếp hay để Nhi tự chủ động?',
          'Mai cứ rủ mình nha. Mấy hôm nay giờ nghỉ của mình lệch nhóm.',[
           ['Mai cả nhóm đi muộn hơn một chút thì Nhi tiện không?','Nhi đề xuất 12 giờ 30. Bạn hỏi cả nhóm xem ai đi được giờ đó.','Mình muốn ăn cùng lắm. Mấy hôm nay mình nhận bàn giao đúng lúc mọi người đi ăn.'],
           ['Mai mình nhắn địa điểm. Nhi ghé lúc nào tiện nhé.','Hôm sau Nhi ghé quán khi nhóm đang gọi món tráng miệng.','Biết mọi người ở đâu là mình ghé được. Mình ngại nhất là để cả nhóm chờ.']
         ]]
       ],
-      takeaway:'Một lời mời có thể để ngỏ cả hai khả năng, tham gia khi tiện hoặc dành thời gian cho riêng mình.'
+      takeaway:'Khi rủ ai đó, để họ tự chọn: ghé khi tiện hoặc ở lại nghỉ riêng.'
     }
   ];
 
@@ -168,7 +164,6 @@
   }
 
   const list = Object.freeze(stories.map(({id,title,name,time,color,wall,shirt,context,line})=>Object.freeze({id,title,name,time,color,wall,shirt,context,line})));
-  // Bust of one cast member, used by the lobby stage.
   const portrait=(i,phase='start')=>{
     const {shirt,color}=stories[i],shoe='<path fill="#fff9de" d="M-58 222H-8v14q0 5-6 5h-48q-9 0-9-7 0-8 13-12Z"/>';
     const arm='<path fill="'+shirt+'" d="M-62 80Q-110 104-106 158l28 4Q-82 126-54 112Z"/><circle cx="-92" cy="168" r="14" fill="'+color+'"/>';
@@ -229,10 +224,10 @@
         '<p class="sg-said"><b>Bạn</b> '+(result?result[0]:choice[0])+'</p>'+(result?'<p class="sg-consequence">'+result[1]+'</p>':'');
       const question='<div class="sg-question"><strong>'+(step===1?'Bạn nói gì tiếp?':'Bạn sẽ đáp thế nào?')+'</strong>'+
         replies(step===1?choice[2]:s.choices)+'</div>';
-      const onward=done.size===stories.length ? button('close',icon('check')+'Về sân khấu','sg-primary') : button('next','Tình huống tiếp theo','sg-primary');
-      const outro='<div class="sg-reflection"><strong>'+icon('star')+' Thử ngoài đời</strong><p>'+s.takeaway+'</p>'+
+      const onward=done.size===stories.length ? button('close',icon('check')+'Về Roleplay','sg-primary') : button('next','Tình huống tiếp theo','sg-primary');
+      const outro='<div class="sg-reflection"><strong>'+icon('star')+' Thử ngoài đời</strong><p>'+s.takeaway+'</p></div>'+
         '<div class="sg-actions">'+onward+
-        button('again',icon('replay')+'Thử lại','sg-plain')+'</div></div>';
+        button('again',icon('replay')+'Thử lại','sg-plain')+'</div>';
       return '<div class="sg-layout sg-phase-'+phase+'"><section class="sg-intro">'+banner+'<div id="sg-detail">'+detail+'</div></section>'+actor+
         (step<2?question:outro)+'</div>';
     }
@@ -243,7 +238,7 @@
       dialog.style.setProperty('--sg-shirt',s.shirt);
       dialog.innerHTML='<div class="sg-top"><div class="sg-bar"><div class="sg-brand">'+icon('brand')+'Roleplay</div>'+
         '<div class="sg-tools"><span class="sg-menu">Đã chơi '+progress()+'</span>'+
-        command('close','Về màn chọn vai')+'</div></div></div>'+
+        command('close','Đóng tình huống')+'</div></div></div>'+
         '<div class="sg-body">'+scene(s)+'</div>';
       if(!dialog.open)dialog.showModal();
       dialog.scrollTop=0;

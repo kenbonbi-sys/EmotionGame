@@ -9,4 +9,4 @@ dialog.intro.out{opacity:0}
 .intro .introPlay{inset:0;margin:auto;width:max-content;height:max-content;padding:20px 36px;font:800 1.7rem Baloo,sans-serif;background:#ffda59}
 .introPlay[hidden]{display:none}
 .introBar{position:absolute;z-index:1;inset:auto 0 0;height:7px;background:#ffffff38}.introBar i{display:block;height:100%;background:#ffda59;transform-origin:0 50%;scale:0 1}
-@media(max-width:860px){.intro button{padding:7px 15px;font-size:.92rem}.introSkip{top:max(10px,env(safe-area-inset-top))}.introSound{bottom:max(17px,env(safe-area-inset-bottom))}}
+@media(max-width:860px){.intro button{padding:7px 16px;min-height:42px;font-size:.92rem}.introSkip{top:max(10px,env(safe-area-inset-top))}.introSound{bottom:max(17px,env(safe-area-inset-bottom))}}

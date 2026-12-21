@@ -191,7 +191,7 @@ dialog.sg-game[open]{display:flex;flex-direction:column;animation:sg-appear .28s
   .sg-brand{font-size:1.56rem;gap:7px}
   .sg-brand .sg-i{width:32px;height:32px}
   .sg-tools{gap:7px}
-  .sg-game .sg-round{width:39px;min-height:39px}
+  .sg-game .sg-round{width:42px;min-height:42px}
   .sg-body{padding-block:24px calc(34px + env(safe-area-inset-bottom))}
   .sg-layout{grid-template-areas:'intro' 'stage' 'action';grid-template-columns:100%;gap:20px}
   .sg-step{font-size:.84rem;gap:7px}
@@ -229,4 +229,6 @@ dialog.sg-game[open]{display:flex;flex-direction:column;animation:sg-appear .28s
   .sg-game .sg-plain{font-size:.9rem}
 
 }
-
+.sg-phase-end{grid-template-areas:'stage intro' 'stage action' 'stage actions'}
+.sg-phase-end>.sg-actions{grid-area:actions;margin-top:0}
+@media(max-width:800px){.sg-phase-end{grid-template-areas:'intro' 'stage' 'action' 'actions'}.sg-phase-end>.sg-actions{position:sticky;bottom:0;z-index:3;margin-inline:-5vw;padding:12px 5vw calc(12px + env(safe-area-inset-bottom));background:var(--sg-bg,#fff3d7);border-top:1.5px solid #2c1c4622}}

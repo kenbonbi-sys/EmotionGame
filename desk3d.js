@@ -1,4 +1,3 @@
-/* Góc bàn in real 3D. Loaded only when the desk page opens; desk.js owns the text and the buttons. */
 import * as T from './vendor/three-desk.min.js';
 
 const INK = '#2c1c46', rad = Math.PI / 180;
@@ -12,7 +11,7 @@ const TALL = {
   desk: [-5.7, 5.7], window: [-5.2, 0.9, 1.5, 4.4], shelf: [-4.9, 5.2, 5.4], side: 6.5, drawers: [1.2, 5.2],
   at: [[4.1, 0, -1.7], [-3.5, 0, 1.9], [-3.1, 5.4, -2.7], [2.3, 0, 1.8], [0.5, 5.4, -2.7], [-4, 0, -2], [3.7, 5.4, -2.75], [0.2, 0, -1.7]]
 };
-const NEAR = 3.4, BACK = -4;                    // front edge of the desk, face of the wall
+const NEAR = 3.4, BACK = -4;
 
 export function mountDesk(host, { awake, onFrame, still }) {
   const renderer = new T.WebGLRenderer({ antialias: true });
@@ -26,9 +25,7 @@ export function mountDesk(host, { awake, onFrame, still }) {
 
   let scene, plan, items, sky, lights, city, night = 0, wantNight = false, gone = false, frame = 0, last = 0;
   const aim = { x: 0, y: 0 }, now = { x: 0, y: 0 };
-
-  /* ---- materials and shapes ---- */
-  let grey = false;                               // true while a locked friend is being built
+  let grey = false;
   function tone(color) {
     const c = new T.Color(color);
     if (!grey) return c;
@@ -51,7 +48,6 @@ export function mountDesk(host, { awake, onFrame, still }) {
     const g = c.getContext('2d'); g.lineCap = g.lineJoin = 'round'; draw(g, w, h);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
   }
-  // Two eyes, a smile and cheeks. Locked friends sleep.
   function face({ asleep = grey, color = INK, cat = false } = {}) {
     const make = shut => canvas(512, 320, g => {
       g.strokeStyle = g.fillStyle = color; g.lineWidth = 17;
@@ -78,8 +74,6 @@ export function mountDesk(host, { awake, onFrame, still }) {
   }
   const label = (w, h) => new T.PlaneGeometry(w, h);
   const wrap = (r1, r2, h, arc) => new T.CylinderGeometry(r1, r2, h, 24, 1, true, -arc / 2, arc);
-
-  /* ---- the eight friends, all standing on y = 0 and looking at +z ---- */
   const build = [
     function plant(g) {
       mesh(turned([[0, 0], [0.8, 0], [0.92, 0.1], [1.18, 1.5], [0, 1.5]]), '#fb8867', 0, 0, 0, g);
@@ -179,8 +173,6 @@ export function mountDesk(host, { awake, onFrame, still }) {
       mesh(box(1.7, 0.12, 0.22, 0.05), ink, 0, 0.27, 0.3, keys);
     }
   ];
-
-  /* ---- the room ---- */
   const wood = canvas(1024, 512, (g, w, h) => {
     g.fillStyle = '#ffc283'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9803f55'; g.lineWidth = 5;
     for (const [x, y, l] of [[60, 60, 200], [420, 34, 260], [790, 92, 160], [180, 190, 120], [560, 170, 300], [40, 330, 260], [430, 300, 110], [690, 380, 240], [240, 450, 190], [560, 470, 90]]) { g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * 0.3, y - 7, x + l * 0.7, y + 7, x + l, y); g.stroke(); }
@@ -197,7 +189,6 @@ export function mountDesk(host, { awake, onFrame, still }) {
     const side = mesh(new T.PlaneGeometry(26, 31), noLine(paint('#f7b98a', { map: paper })), p.side, 6.5, BACK + 13, scene); side.rotation.y = -Math.PI / 2; side.castShadow = false;
     const floor = mesh(new T.PlaneGeometry(60, 40), noLine(paint('#b9a1e6')), 0, -7.4, 8, scene); floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
     mesh(box(40, 0.9, 0.3, 0.1), '#fff1d2', p.side - 20, -7, BACK + 0.12, scene); mesh(box(0.3, 0.9, 26, 0.1), '#fff1d2', p.side - 0.12, -7, BACK + 13, scene);
-    // window: deep sill, frame, then a city that really sits outside
     const frame = '#fff4dc', w = b - a, h = d - c, mx = (a + b) / 2, my = (c + d) / 2;
     for (const [bw, bh, x, y] of [[w + 0.7, 0.4, mx, d + 0.1], [0.4, h + 0.4, a - 0.1, my], [0.4, h + 0.4, b + 0.1, my]]) mesh(box(bw, bh, 0.5, 0.1), frame, x, y, BACK + 0.08, scene);
     mesh(box(0.22, h, 0.3, 0.06), frame, mx, my, BACK - 0.35, scene); mesh(box(w, 0.22, 0.3, 0.06), frame, mx, my + h * 0.08, BACK - 0.35, scene);
@@ -214,12 +205,10 @@ export function mountDesk(host, { awake, onFrame, still }) {
     const span = w * 1.5, left = mx * 1.28 - span / 2;
     [[0.04, 5.2, 2.3, -11], [0.2, 7.2, 2, -12.5], [0.37, 4.4, 2.6, -10.5], [0.55, 6.4, 2.1, -12], [0.72, 5, 2.4, -11], [0.9, 7.6, 2.2, -12.6]].forEach(([t, hh, ww, z], i) => block(left + span * t, hh * Math.min(1, h / 5), ww, z, ['#7fb4e7', '#8fc2f0', '#89a9e6'][i % 3]));
     sky = { skyMat, sun, bite, cloudMat, clouds }; city = lit;
-    // bunting, notes and a little poster
     const cord = []; const bx0 = p.shelf[0] - 0.2, bx1 = p.side - 0.2, top = p.shelf[2] + (p === WIDE ? 4.35 : 4.1);
     for (let i = 0; i <= 12; i++) { const t = i / 12; cord.push([bx0 + (bx1 - bx0) * t, top - Math.sin(t * Math.PI) * 0.75, BACK + 0.12]); }
     mesh(tube(cord, 0.035, 50), INK, 0, 0, 0, scene);
     for (let i = 1; i < 12; i += 2) { const s = new T.Shape([[-0.42, 0], [0.42, 0], [0, -0.85]].map(v => new T.Vector2(...v))); mesh(new T.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: false }), ['#ff9eb9', '#8fdcc0', '#ffda59', '#b9a5f3', '#7ecbf7', '#ffad72'][(i - 1) / 2], cord[i][0], cord[i][1], cord[i][2], scene); }
-    // desk
     const dw = x1 - x0, dx = (x0 + x1) / 2, depth = NEAR - BACK - 0.15, dz = (NEAR + BACK) / 2 + 0.07;
     mesh(box(dw, 0.6, depth, 0.2), '#f2a765', dx, -0.31, dz, scene);
     const topMat = noLine(paint('#ffffff', { map: wood })), sheet = mesh(new T.PlaneGeometry(dw - 0.3, depth - 0.3), topMat, dx, 0.004, dz, scene); sheet.rotation.x = -Math.PI / 2; sheet.castShadow = false;
@@ -227,11 +216,9 @@ export function mountDesk(host, { awake, onFrame, still }) {
     for (let i = 0; i < 3; i++) { const y = -1.62 - i * 2.05; mesh(box(u1 - u0 - 0.5, 1.72, 0.3, 0.14), ['#ffcf8f', '#ffc27c', '#ffb86e'][i], (u0 + u1) / 2, y, NEAR - 0.6, scene); mesh(ball(0.2), '#ff7e92', (u0 + u1) / 2, y + 0.1, NEAR - 0.32, scene); }
     for (const z of [BACK + 0.8, NEAR - 0.8]) mesh(box(0.62, 6.8, 0.62, 0.16), '#eb9558', x0 + 0.8, -3.95, z, scene);
     mesh(box(p === WIDE ? 8 : 6.6, 0.07, 2.75, 0.03), '#c9aef0', p === WIDE ? -0.2 : 0, 0.035, 1.75, scene);
-    // shelf with brackets, a couple of plain books at its end
     const [s0, s1, sy] = p.shelf, sw = s1 - s0, sx = (s0 + s1) / 2;
     mesh(box(sw, 0.34, 2.5, 0.12), '#ffbd78', sx, sy - 0.17, BACK + 1.3, scene);
     for (const x of [s0 + 0.9, s1 - 0.9]) { mesh(box(0.28, 1.2, 0.25, 0.08), '#fff1d2', x, sy - 0.9, BACK + 0.15, scene); const k = mesh(box(0.26, 0.26, 1.9, 0.08), '#fff1d2', x, sy - 0.78, BACK + 0.95, scene); k.rotation.x = -0.56; }
-    // loose paper, a pencil and sticky notes, so the desk looks used
     const note = (c1, x, y, r) => { const n = mesh(box(1.15, 1.15, 0.04, 0.02), c1, x, y, BACK + 0.06, scene); n.rotation.z = r; const t = mesh(box(0.5, 0.2, 0.05, 0.02), noLine(paint('#ff876f')), x, y + 0.55, BACK + 0.1, scene); t.rotation.z = r; };
     if (p === WIDE) { note('#fff5a5', 0.35, 6.6, 0.12); note('#ffb1d2', 0.55, 5, -0.14); } else { note('#fff5a5', 2.3, 3.3, 0.12); note('#ffb1d2', 3.9, 3.7, -0.12); }
     const page = mesh(box(1.9, 0.03, 1.4, 0.01), '#fffdf4', p === WIDE ? 7.5 : 4.9, 0.02, p === WIDE ? 2.2 : 0.9, scene); page.rotation.y = -0.22;
@@ -287,6 +274,32 @@ export function mountDesk(host, { awake, onFrame, still }) {
       return [x0, y0, x1 - x0, y1 - y0, Math.round(b.max.z * 10) + 50];
     });
   }
+  const eye = new T.Vector3(), dir = new T.Vector3(), lo = new T.Vector3(), ld = new T.Vector3(), va = new T.Vector3(), vb = new T.Vector3(), vc = new T.Vector3(), e1 = new T.Vector3(), e2 = new T.Vector3(), pv = new T.Vector3(), tv = new T.Vector3(), qv = new T.Vector3(), spot = new T.Vector3();
+  function pick(cx, cy) {
+    const r = host.getBoundingClientRect();
+    eye.setFromMatrixPosition(camera.matrixWorld);
+    dir.set((cx - r.left) / r.width * 2 - 1, 1 - (cy - r.top) / r.height * 2, 0.5).unproject(camera).sub(eye).normalize();
+    let best = -1, near = Infinity;
+    items.forEach((g, i) => g.traverse(m => {
+      if (!m.isMesh || m.material.depthWrite === false || m.material.transparent) return;
+      const inv = m.matrixWorld.clone().invert(), pos = m.geometry.attributes.position, idx = m.geometry.index, n = idx ? idx.count : pos.count;
+      lo.copy(eye).applyMatrix4(inv); ld.copy(eye).add(dir).applyMatrix4(inv).sub(lo);
+      if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+      const ball = m.geometry.boundingSphere; tv.subVectors(ball.center, lo);
+      if (tv.sub(qv.copy(ld).multiplyScalar(tv.dot(ld) / ld.lengthSq())).lengthSq() > ball.radius * ball.radius) return;
+      for (let k = 0; k < n; k += 3) {
+        va.fromBufferAttribute(pos, idx ? idx.getX(k) : k); vb.fromBufferAttribute(pos, idx ? idx.getX(k + 1) : k + 1); vc.fromBufferAttribute(pos, idx ? idx.getX(k + 2) : k + 2);
+        e1.subVectors(vb, va); e2.subVectors(vc, va); pv.crossVectors(ld, e2);
+        const det = e1.dot(pv); if (Math.abs(det) < 1e-12) continue;
+        tv.subVectors(lo, va); const u = tv.dot(pv) / det; if (u < 0 || u > 1) continue;
+        qv.crossVectors(tv, e1); const v = ld.dot(qv) / det; if (v < 0 || u + v > 1) continue;
+        const t = e2.dot(qv) / det; if (t <= 0) continue;
+        const d = spot.copy(ld).multiplyScalar(t).add(lo).applyMatrix4(m.matrixWorld).distanceTo(eye);
+        if (d < near) { near = d; best = i; }
+      }
+    }));
+    return best;
+  }
   function pose(t) {
     const d = new Date(), hands = items[4].userData.hands;
     hands[0].rotation.z = -(d.getHours() % 12 + d.getMinutes() / 60) * Math.PI / 6; hands[1].rotation.z = -d.getMinutes() * Math.PI / 30;
@@ -321,6 +334,7 @@ export function mountDesk(host, { awake, onFrame, still }) {
   if (!still) { host.addEventListener('pointermove', move); host.addEventListener('pointerleave', rest); frame = requestAnimationFrame(loop); }
   return {
     tap(i) { items[i].userData.tap = still ? 0 : performance.now(); },
+    pick,
     night(on) { wantNight = on; if (still) { shade(true); draw(0); } },
     leave() { gone = true; cancelAnimationFrame(frame); watch.disconnect(); host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', rest); dispose(); wood.dispose(); paper.dispose(); steps.dispose(); renderer.dispose(); renderer.domElement.remove(); }
   };

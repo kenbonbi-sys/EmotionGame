@@ -14,6 +14,8 @@
 .gd-toy{position:absolute;border-radius:26px;-webkit-tap-highlight-color:transparent}
 .gd-toy:active{transform:none}
 .gd-3d .gd-toy .gd-drawing{display:none}
+.gd-3d .gd-toy{pointer-events:none}
+.gd-3d .gd-toy[data-gd="5"] .gd-lock{bottom:auto;top:28%}
 .gd-lock{position:absolute;left:50%;bottom:3%;translate:-50% 0;display:grid;place-items:center;width:clamp(27px,2.5vw,38px);aspect-ratio:1;border-radius:50%;background:#f4f3f7;border:2px solid;box-shadow:0 2px var(--gd-ink)}
 .gd-lock svg{width:72%}
 .gd-sleep:hover .gd-lock{background:#ffe898;scale:1.12}
@@ -25,10 +27,16 @@
 .gd-message h2{font-size:1.5rem;line-height:1.18;margin:0 0 2px}.gd-message p{line-height:1.45}
 .gd-action{background:#ffda47;border:2px solid var(--gd-ink);border-radius:38px;box-shadow:0 3px var(--gd-ink),inset 0 -4px #ffaf44;padding:11px 20px;flex:none;white-space:nowrap;font-weight:700}
 .gd-action[hidden]{display:none}.gd-action:hover{translate:0 -2px;box-shadow:0 5px var(--gd-ink),inset 0 -4px #ffaf44}
-/* Flat fallback while the 3D room loads or when WebGL is missing */
-.gd-desk:not(.gd-3d) .gd-world{display:grid;grid-template-columns:repeat(4,minmax(0,170px));place-content:center;gap:20px clamp(16px,5vw,70px);padding:90px 4% 150px}
-.gd-desk:not(.gd-3d) .gd-toy{position:relative;display:block}
-.gd-desk:not(.gd-3d) .gd-sleep .gd-drawing{display:block;filter:grayscale(1) brightness(1.06)}
+.gd-desk:not(.gd-3d):not(.gd-flat) .gd-toy{visibility:hidden}
+.gd-loading{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:150px;font-weight:700;font-size:1.05rem}
+.gd-3d .gd-loading,.gd-flat .gd-loading{display:none}
+.gd-dots{display:flex;gap:9px}
+.gd-dots i{width:16px;height:16px;border-radius:50%;background:#ffb347;border:2px solid var(--gd-ink);box-shadow:0 2px var(--gd-ink);animation:gd-bob .9s ease-in-out infinite}
+.gd-dots i:nth-child(2){background:#ff8fa3;animation-delay:.15s}.gd-dots i:nth-child(3){background:#8fd3ff;animation-delay:.3s}
+@keyframes gd-bob{50%{translate:0 -9px}}
+.gd-flat .gd-world{display:flex;align-items:center;justify-content:safe center;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:110px 6% 170px}
+.gd-flat .gd-toy{position:relative;flex:1 1 0;min-width:118px;max-width:190px;scroll-snap-align:center}
+.gd-flat .gd-sleep .gd-drawing{filter:grayscale(1) brightness(1.06)}
 @keyframes gd-tick{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 @media(max-width:860px){
  .gd-desk{display:flex;flex-direction:column;height:calc(100svh - var(--head) - var(--nav) - 2px);min-height:500px}
@@ -37,6 +45,6 @@
  .gd-face{width:52px;height:52px}.gd-message{flex:1 1 calc(100% - 70px)}.gd-message h2{font-size:1.25rem}.gd-message p{font-size:.94rem}
  .gd-action{margin-left:64px;padding:8px 17px;font-size:.92rem}
  .gd-head{left:4%;gap:10px}.gd-toggle{right:4%;width:42px;height:42px}.gd-toggle svg{width:23px}.gd-total{font-size:.88rem;padding:2px 10px 2px 7px}.gd-total svg{width:18px}
- .gd-desk:not(.gd-3d) .gd-world{gap:14px;padding:80px 4% 40px}
+ .gd-loading{padding-bottom:40px}.gd-flat .gd-world{padding:80px 6% 40px}.gd-flat .gd-toy{min-width:112px}
 }
 @media(prefers-reduced-motion:reduce){.gd-desk *{transition:none!important;animation:none!important}}

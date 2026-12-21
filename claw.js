@@ -1,4 +1,3 @@
-/* Getting Closer • original vector arcade */
 const INK='#2c1c46',cream='#fffbea',plushColors=['#ffdc54','#92efad','#cbb0ff','#72cdff','#ff8882'],shade=['#f0a82d','#49c889','#a884ee','#4497ed','#f75b64'];
 const bodies=[
  'M50 6C82 4 96 29 94 54Q91 95 49 94Q6 93 6 51Q7 9 50 6Z',
@@ -123,7 +122,7 @@ function cabinet(){
  <path d="M87 213v105m0 13v24" stroke="#ffcad6" stroke-width="6"/>
  </g>
  <g class="glints">${sparkShape(39,243,1.26,'#ffdf62')}${sparkShape(30,284,.54)}${sparkShape(619,365,1,'#ffdb54')}${sparkShape(616,322,.63)}${sparkShape(86,560,.9)}${sparkShape(521,91,.57)}</g></svg>
- <button type="button" class="grabGlass" data-act="grabGlass" aria-label="Chọn nhân vật trong máy gắp"></button>
+ <button type="button" class="grabGlass" data-act="grabGlass" aria-label="Chọn cảm xúc trong máy gắp"></button>
  <button type="button" data-act="lever" class="sLever" aria-label="Gạt cần chọn cảm xúc tiếp theo" title="Gạt cần đổi cảm xúc"></button>
  <button type="button" data-act="catch" class="sPush" aria-label="Bấm nút vàng gắp thẻ" title="Gắp thẻ"></button>
  <button type="button" data-act="slot" class="sSlot" aria-label="Nhận thẻ từ máy"></button>
